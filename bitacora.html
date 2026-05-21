@@ -1,0 +1,3546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitácora de Crecimiento Personal — Manejo del Estrés y la Ira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #1a1a2e;
+      --surface:   #16213e;
+      --surface2:  #0f3460;
+      --gold:      #e8c97a;
+      --gold-dim:  #c4a84f;
+      --text:      #f0ede6;
+      --text-muted:#a8a4a0;
+      --sidebar-w: 260px;
+      --radius:    12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Scrollbar ─────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+    /* ─── Sidebar ───────────────────────────────────────────────── */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid rgba(232, 201, 122, 0.15);
+      position: fixed;
+      top: 0; left: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1.5rem;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    /* Brand */
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-initials {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--bg);
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+    .brand-role {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 0.15rem;
+    }
+
+    .sidebar-uni {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      border-left: 2px solid var(--gold-dim);
+      padding-left: 0.6rem;
+      margin-bottom: 1.8rem;
+      line-height: 1.6;
+    }
+    .sidebar-uni span { color: var(--gold); font-weight: 500; }
+
+    /* Nav */
+    .sidebar-nav { flex: 1; }
+    .nav-label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold-dim);
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 0.2rem; }
+
+    .nav-list li a {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 400;
+      transition: all 0.2s ease;
+    }
+
+    .nav-list li a:hover,
+    .nav-list li a.active {
+      background: rgba(232, 201, 122, 0.1);
+      color: var(--gold);
+    }
+
+    .nav-icon {
+      width: 20px; height: 20px;
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    .nav-list li a:hover .nav-icon,
+    .nav-list li a.active .nav-icon { opacity: 1; }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 0.58rem;
+      background: rgba(232, 201, 122, 0.15);
+      color: var(--gold-dim);
+      padding: 0.1rem 0.45rem;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* Sidebar separator */
+    .sidebar-divider {
+      height: 1px;
+      background: rgba(232, 201, 122, 0.12);
+      margin: 1.4rem 0;
+    }
+
+    /* Clock */
+    .sidebar-clock {
+      text-align: center;
+    }
+    .clock-label {
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+    #clock-display {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+    #clock-date {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ─── Main content ──────────────────────────────────────────── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── Hero ──────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 4rem 4rem;
+      overflow: hidden;
+    }
+
+    /* Decorative background elements */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,201,122,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15,52,96,0.6) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow-line {
+      width: 40px; height: 1px;
+      background: var(--gold);
+    }
+    .hero-eyebrow-text {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 2.5rem;
+      max-width: 560px;
+    }
+
+    .hero-quote {
+      position: relative;
+      max-width: 620px;
+      padding: 1.5rem 2rem;
+      background: rgba(232,201,122,0.06);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-bottom: 3rem;
+    }
+    .hero-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-style: italic;
+      line-height: 1.8;
+      color: var(--text);
+    }
+    .quote-mark {
+      position: absolute;
+      top: -16px; left: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.3;
+      line-height: 1;
+    }
+
+    /* Author card */
+    .hero-author {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+    }
+    .author-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--surface2), var(--gold-dim));
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--bg);
+      flex-shrink: 0;
+    }
+    .author-info {}
+    .author-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .author-detail {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+      line-height: 1.6;
+    }
+
+    /* Stats */
+    .hero-stats {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      background: rgba(232,201,122,0.06);
+      border: 1px solid rgba(232,201,122,0.15);
+      border-radius: var(--radius);
+      padding: 1rem 1.5rem;
+      text-align: center;
+      min-width: 130px;
+      transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color: var(--gold); }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Scroll hint */
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0.5;
+    }
+    .hero-scroll span { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+    .scroll-arrow {
+      width: 24px; height: 24px;
+      border-right: 1.5px solid var(--gold-dim);
+      border-bottom: 1.5px solid var(--gold-dim);
+      transform: rotate(45deg);
+      animation: bounce 1.8s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50%       { transform: rotate(45deg) translateY(6px); }
+    }
+
+    /* ─── Content area ──────────────────────────────────────────── */
+    .content {
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    /* Section header shared style */
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .session-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(232,201,122,0.2);
+      line-height: 1;
+      min-width: 60px;
+    }
+    .section-header-text {}
+    .session-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .session-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .session-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Session card wrapper */
+    .session-card {
+      background: var(--surface);
+      border: 1px solid rgba(232,201,122,0.1);
+      border-radius: 16px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+    .session-card:hover { border-color: rgba(232,201,122,0.25); }
+    .session-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    /* Placeholder content style */
+    .session-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      border: 1.5px dashed rgba(232,201,122,0.2);
+      border-radius: 10px;
+      text-align: center;
+      gap: 0.75rem;
+    }
+    .placeholder-icon {
+      width: 40px; height: 40px;
+      opacity: 0.2;
+    }
+    .placeholder-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .placeholder-sub {
+      font-size: 0.7rem;
+      color: rgba(168,164,160,0.5);
+    }
+
+    /* ─── Reflexión Final ───────────────────────────────────────── */
+    .reflexion-card {
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(15,52,96,0.4) 100%);
+      border: 1px solid rgba(232,201,122,0.2);
+      border-radius: 16px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .reflexion-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-dim), transparent);
+    }
+
+    /* ─── Footer ────────────────────────────────────────────────── */
+    footer {
+      margin-left: 0;
+      background: var(--surface);
+      border-top: 1px solid rgba(232,201,122,0.1);
+      padding: 1.8rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .footer-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.8); }
+    }
+    .footer-text {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+    .footer-right {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    /* ─── Hamburger (mobile) ────────────────────────────────────── */
+    .menu-toggle {
+      display: none;
+      position: fixed;
+      top: 1rem; left: 1rem;
+      z-index: 200;
+      background: var(--surface);
+      border: 1px solid rgba(232,201,122,0.2);
+      border-radius: 8px;
+      padding: 0.5rem;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ─── Session Content Styles ─────────────────────────────────── */
+
+    .session-epigraph {
+      border-left: 2px solid var(--gold-dim);
+      padding: 0.75rem 1.25rem;
+      margin-bottom: 2rem;
+      background: rgba(232,201,122,0.04);
+      border-radius: 0 8px 8px 0;
+    }
+    .session-epigraph blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .session-epigraph cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      font-style: normal;
+      color: var(--gold-dim);
+      letter-spacing: 0.5px;
+    }
+
+    .block-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .block-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(232,201,122,0.15);
+    }
+
+    .theory-section,
+    .diary-section,
+    .learn-section,
+    .widget-section { margin-bottom: 2.5rem; }
+
+    .theory-section p,
+    .learn-section p {
+      font-size: 0.87rem;
+      line-height: 1.9;
+      color: rgba(240,237,230,0.85);
+      margin-bottom: 1rem;
+    }
+    .theory-section p:last-child,
+    .learn-section p:last-child { margin-bottom: 0; }
+
+    .diary-list { display: flex; flex-direction: column; gap: 1.1rem; }
+
+    .diary-entry {
+      background: rgba(15,52,96,0.3);
+      border: 1px solid rgba(232,201,122,0.1);
+      border-radius: 10px;
+      padding: 1.1rem 1.35rem;
+      transition: border-color 0.2s;
+    }
+    .diary-entry:hover { border-color: rgba(232,201,122,0.25); }
+    .diary-entry-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .diary-day {
+      font-size: 0.63rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      background: rgba(232,201,122,0.1);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+    .diary-emotion-tag {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      border: 1px solid rgba(168,164,160,0.2);
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+    }
+    .diary-entry p {
+      font-size: 0.84rem;
+      line-height: 1.85;
+      color: rgba(240,237,230,0.82);
+    }
+    .diary-note {
+      display: block;
+      margin-top: 0.55rem;
+      font-size: 0.75rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* ─── Breathing Widget ───────────────────────────────────────── */
+    .breath-widget {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4rem;
+      padding: 2.5rem 1rem;
+      background: rgba(15,52,96,0.2);
+      border-radius: 14px;
+      border: 1px solid rgba(232,201,122,0.1);
+    }
+    .breath-technique-label {
+      font-size: 0.63rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+    }
+    .breath-circle-wrap {
+      position: relative;
+      width: 180px;
+      height: 180px;
+    }
+    .breath-ring-outer {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(232,201,122,0.08);
+      animation: ringPulse 5s ease-in-out infinite;
+    }
+    .breath-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(232,201,122,0.04);
+      border: 1.5px solid rgba(232,201,122,0.14);
+    }
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50%       { transform: scale(1.1); opacity: 0.15; }
+    }
+    .breath-circle {
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,201,122,0.22) 0%, rgba(232,201,122,0.06) 60%, transparent 100%);
+      border: 2px solid rgba(232,201,122,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(1);
+    }
+    .breath-count {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--gold);
+      font-weight: 600;
+      line-height: 1;
+    }
+    .breath-info { text-align: center; }
+    .breath-phase {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .breath-instruction {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+    .progress-bar-wrap {
+      width: 180px;
+      height: 3px;
+      background: rgba(232,201,122,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      width: 0%;
+    }
+    .breath-controls { display: flex; gap: 0.75rem; }
+    .breath-btn {
+      background: rgba(232,201,122,0.08);
+      border: 1px solid rgba(232,201,122,0.22);
+      color: var(--gold);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 500;
+      padding: 0.48rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .breath-btn:hover { background: rgba(232,201,122,0.18); border-color: var(--gold); }
+
+    /* ─── Emotion Wheel ──────────────────────────────────────────── */
+    .emotion-wheel-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4rem;
+      padding: 2rem;
+      background: rgba(15,52,96,0.2);
+      border-radius: 14px;
+      border: 1px solid rgba(232,201,122,0.1);
+    }
+    .emotion-wheel-hint {
+      font-size: 0.63rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .emotion-wheel-wrap { width: 280px; height: 280px; }
+    .emotion-wheel-wrap svg { width: 100%; height: 100%; overflow: visible; }
+    .emotion-segment {
+      cursor: pointer;
+      transition: opacity 0.2s, filter 0.2s;
+    }
+    .emotion-segment:hover,
+    .emotion-segment.active { opacity: 0.88; filter: brightness(1.18); }
+    .emotion-label-text {
+      font-size: 9.5px;
+      font-weight: 700;
+      fill: rgba(26,26,46,0.92);
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      font-family: 'Inter', sans-serif;
+    }
+    .emotion-info-panel {
+      width: 100%;
+      max-width: 380px;
+      padding: 1.1rem 1.3rem;
+      background: rgba(15,52,96,0.4);
+      border: 1px solid rgba(232,201,122,0.15);
+      border-radius: 10px;
+      min-height: 90px;
+      transition: border-color 0.3s;
+    }
+    .emotion-info-panel.has-data { border-color: rgba(232,201,122,0.3); }
+    .emotion-info-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .emotion-info-desc {
+      font-size: 0.79rem;
+      color: rgba(240,237,230,0.8);
+      line-height: 1.65;
+      margin-bottom: 0.45rem;
+    }
+    .emotion-info-example {
+      font-size: 0.74rem;
+      font-style: italic;
+      color: var(--text-muted);
+      border-left: 2px solid rgba(232,201,122,0.3);
+      padding-left: 0.55rem;
+    }
+
+    /* ─── Emotion Tree Widget ───────────────────────────────────── */
+    .emo-tree-container {
+      padding: 2rem;
+      background: rgba(15,52,96,0.2);
+      border-radius: 14px;
+      border: 1px solid rgba(232,201,122,0.1);
+    }
+    .emo-tree-hint {
+      font-size: 0.63rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .emo-tree-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+    }
+    .emo-branch { display: flex; flex-direction: column; }
+    .emo-primary {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--ec, rgba(232,201,122,0.3));
+      background: rgba(0,0,0,0.15);
+      color: var(--text);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .emo-primary:hover { background: rgba(232,201,122,0.1); }
+    .emo-branch.open .emo-primary {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    .emo-caret {
+      font-size: 0.55rem;
+      opacity: 0.55;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .emo-branch.open .emo-caret { transform: rotate(180deg); }
+    .emo-children {
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.55rem 0.6rem;
+      background: rgba(9,20,40,0.45);
+      border: 1.5px solid rgba(232,201,122,0.08);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      animation: fadeDown 0.2s ease;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .emo-branch.open .emo-children { display: flex; }
+    .emo-child {
+      font-size: 0.75rem;
+      color: rgba(240,237,230,0.72);
+      padding: 0.2rem 0.5rem;
+      border-left: 2px solid rgba(232,201,122,0.15);
+      transition: color 0.15s, border-color 0.15s;
+      cursor: default;
+    }
+    .emo-child:hover { color: var(--gold); border-left-color: rgba(232,201,122,0.4); }
+
+    /* ─── Visualization Card Widget ──────────────────────────────── */
+    .viz-container {
+      background: rgba(15,52,96,0.2);
+      border-radius: 14px;
+      border: 1px solid rgba(232,201,122,0.1);
+      overflow: hidden;
+    }
+    .viz-scene { display: none; flex-direction: column; }
+    .viz-scene.active { display: flex; }
+    .viz-art { width: 100%; height: 200px; overflow: hidden; }
+    .viz-art svg { width: 100%; height: 100%; display: block; }
+    .viz-body { padding: 1.6rem 2rem; }
+    .viz-scene-label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold-dim);
+      margin-bottom: 0.35rem;
+    }
+    .viz-scene-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.9rem;
+    }
+    .viz-poem {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.88rem;
+      font-style: italic;
+      line-height: 1.9;
+      color: rgba(240,237,230,0.82);
+      margin-bottom: 0.9rem;
+      border-left: 2px solid rgba(232,201,122,0.2);
+      padding-left: 1rem;
+    }
+    .viz-instruction {
+      font-size: 0.8rem;
+      line-height: 1.75;
+      color: rgba(240,237,230,0.68);
+    }
+    .viz-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      padding: 0.9rem 2rem 1.4rem;
+      border-top: 1px solid rgba(232,201,122,0.08);
+    }
+    .viz-nav-btn {
+      background: rgba(232,201,122,0.07);
+      border: 1px solid rgba(232,201,122,0.2);
+      color: var(--gold);
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .viz-nav-btn:hover { background: rgba(232,201,122,0.18); }
+    .viz-dots { display: flex; gap: 0.5rem; align-items: center; }
+    .viz-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(232,201,122,0.18);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .viz-dot.active { background: var(--gold); transform: scale(1.25); }
+
+    /* ─── Journal Widget (Session 5) ────────────────────────────── */
+    .journal-widget {
+      background: rgba(15,52,96,0.2);
+      border-radius: 14px;
+      border: 1px solid rgba(232,201,122,0.1);
+      overflow: hidden;
+    }
+    .journal-top-bar {
+      padding: 1rem 1.6rem 0.75rem;
+      border-bottom: 1px solid rgba(232,201,122,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .journal-widget-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .journal-ts {
+      font-size: 0.63rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+    .journal-write-area { padding: 1.2rem 1.6rem; }
+    .journal-textarea {
+      width: 100%;
+      min-height: 170px;
+      background: rgba(9,20,40,0.55);
+      border: 1px solid rgba(232,201,122,0.12);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      color: var(--text);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.88rem;
+      line-height: 1.85;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .journal-textarea::placeholder {
+      color: rgba(168,164,160,0.35);
+      font-style: italic;
+    }
+    .journal-textarea:focus { border-color: rgba(232,201,122,0.32); }
+    .journal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.7rem;
+      gap: 0.75rem;
+    }
+    .journal-wc {
+      font-size: 0.63rem;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+      min-width: 70px;
+    }
+    .journal-save-btn {
+      background: linear-gradient(135deg, rgba(232,201,122,0.14), rgba(196,168,79,0.08));
+      border: 1px solid rgba(232,201,122,0.28);
+      color: var(--gold);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.48rem 1.35rem;
+      border-radius: 6px;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      transition: all 0.2s;
+    }
+    .journal-save-btn:hover {
+      background: linear-gradient(135deg, rgba(232,201,122,0.24), rgba(196,168,79,0.16));
+      border-color: var(--gold);
+    }
+    .journal-entries-zone { padding: 0 1.6rem 1.6rem; }
+    .journal-entries-label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .journal-entries-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(232,201,122,0.08);
+    }
+    .journal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .journal-item {
+      background: rgba(9,20,40,0.4);
+      border: 1px solid rgba(232,201,122,0.08);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      transition: border-color 0.2s;
+    }
+    .journal-item:hover { border-color: rgba(232,201,122,0.2); }
+    .journal-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .journal-item-date {
+      font-size: 0.6rem;
+      color: var(--gold-dim);
+      letter-spacing: 0.4px;
+    }
+    .journal-item-wc {
+      font-size: 0.57rem;
+      color: rgba(168,164,160,0.55);
+    }
+    .journal-item-del {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: rgba(168,164,160,0.35);
+      cursor: pointer;
+      font-size: 0.72rem;
+      padding: 0.1rem 0.3rem;
+      border-radius: 3px;
+      transition: color 0.15s;
+      line-height: 1;
+    }
+    .journal-item-del:hover { color: #d4706a; }
+    .journal-item-preview {
+      font-size: 0.77rem;
+      color: rgba(240,237,230,0.6);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.5;
+    }
+    .journal-empty {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 1.2rem 0;
+    }
+    .journal-flash {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: rgba(26,26,46,0.95);
+      border: 1px solid rgba(232,201,122,0.4);
+      color: var(--gold);
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 999;
+    }
+    .journal-flash.show { opacity: 1; transform: translateY(0); }
+
+    /* ─── Eisenhower Matrix ─────────────────────────────────────── */
+    .eis-outer {
+      background: rgba(15,52,96,0.15);
+      border-radius: 14px;
+      border: 1px solid rgba(232,201,122,0.1);
+      overflow: hidden;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .eis-top-row {
+      display: flex;
+      gap: 4px;
+      align-items: stretch;
+      padding-left: 30px;
+    }
+    .eis-cl {
+      flex: 1;
+      text-align: center;
+      font-size: 0.58rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 0.4rem 0.3rem;
+      border-radius: 5px;
+    }
+    .eis-cl-u { color: #e87a7a; background: rgba(196,83,78,0.1); }
+    .eis-cl-n { color: #7ab88a; background: rgba(90,158,116,0.1); }
+    .eis-qrow { display: flex; gap: 4px; align-items: stretch; }
+    .eis-rl {
+      width: 30px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.54rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .eis-rl-i { color: var(--gold); }
+    .eis-rl-n { color: var(--text-muted); }
+    .eis-pair {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .quadrant {
+      border-radius: 8px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      min-height: 200px;
+    }
+    .q1 { background: rgba(196,83,78,0.07); border: 1px solid rgba(196,83,78,0.2); }
+    .q2 { background: rgba(90,158,116,0.07); border: 1px solid rgba(90,158,116,0.2); }
+    .q3 { background: rgba(212,168,50,0.07); border: 1px solid rgba(212,168,50,0.2); }
+    .q4 { background: rgba(100,100,130,0.07); border: 1px solid rgba(100,100,130,0.2); }
+    .q-hdr {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .q-action {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .q1 .q-action { color: #e87a7a; }
+    .q2 .q-action { color: #7ab88a; }
+    .q3 .q-action { color: #d4a832; }
+    .q4 .q-action { color: #9090b0; }
+    .q-sub {
+      font-size: 0.56rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+    .q-cnt {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      opacity: 0.45;
+      flex-shrink: 0;
+    }
+    .q1 .q-cnt { color: #e87a7a; }
+    .q2 .q-cnt { color: #7ab88a; }
+    .q3 .q-cnt { color: #d4a832; }
+    .q4 .q-cnt { color: #9090b0; }
+    .q-items { display: flex; flex-direction: column; gap: 0.28rem; flex: 1; }
+    .q-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0,0,0,0.18);
+      border-radius: 5px;
+      padding: 0.35rem 0.45rem;
+      transition: opacity 0.25s;
+    }
+    .q-item.done { opacity: 0.32; }
+    .q-item.done .q-itxt { text-decoration: line-through; }
+    .q-done {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(232,201,122,0.25);
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.52rem;
+      color: var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      padding: 0;
+      transition: all 0.18s;
+    }
+    .q-item.done .q-done { background: rgba(232,201,122,0.2); border-color: var(--gold-dim); }
+    .q-itxt { font-size: 0.77rem; color: rgba(240,237,230,0.82); flex: 1; line-height: 1.3; }
+    .q-move {
+      background: transparent;
+      border: none;
+      color: rgba(168,164,160,0.45);
+      font-size: 0.6rem;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+      max-width: 68px;
+    }
+    .q-move option { background: #16213e; }
+    .q-del {
+      background: transparent;
+      border: none;
+      color: rgba(168,164,160,0.28);
+      cursor: pointer;
+      font-size: 0.68rem;
+      flex-shrink: 0;
+      padding: 0.1rem 0.2rem;
+      border-radius: 3px;
+      transition: color 0.15s;
+      line-height: 1;
+    }
+    .q-del:hover { color: #d4706a; }
+    .q-add-row { display: flex; gap: 0.4rem; }
+    .q-inp {
+      flex: 1;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(232,201,122,0.1);
+      border-radius: 5px;
+      padding: 0.32rem 0.55rem;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.73rem;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+    .q-inp::placeholder { color: rgba(168,164,160,0.28); font-style: italic; }
+    .q-inp:focus { border-color: rgba(232,201,122,0.25); }
+    .q-addbtn {
+      background: rgba(232,201,122,0.08);
+      border: 1px solid rgba(232,201,122,0.18);
+      color: var(--gold);
+      font-size: 1rem;
+      width: 26px; height: 26px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s;
+      line-height: 1;
+      padding: 0;
+    }
+    .q-addbtn:hover { background: rgba(232,201,122,0.18); }
+
+    /* ─── Time Thieves ───────────────────────────────────────────── */
+    .thieves-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 0.7rem;
+    }
+    .thief-card {
+      background: rgba(15,52,96,0.25);
+      border: 1px solid rgba(232,201,122,0.08);
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .thief-card:hover { border-color: rgba(232,201,122,0.2); }
+    .thief-ico {
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .thief-body { display: flex; flex-direction: column; gap: 0.18rem; }
+    .thief-name { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+    .thief-desc { font-size: 0.67rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* ─── Week Comparison Table ──────────────────────────────────── */
+    .week-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid rgba(232,201,122,0.08); }
+    .week-table { width: 100%; border-collapse: collapse; font-size: 0.77rem; }
+    .week-table th {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      padding: 0.6rem 0.9rem;
+      border-bottom: 1px solid rgba(232,201,122,0.12);
+      text-align: left;
+      font-weight: 600;
+      white-space: nowrap;
+      background: rgba(15,52,96,0.3);
+    }
+    .week-table td {
+      padding: 0.5rem 0.9rem;
+      border-bottom: 1px solid rgba(232,201,122,0.05);
+      color: rgba(240,237,230,0.78);
+      line-height: 1.4;
+      vertical-align: top;
+    }
+    .week-table tr:last-child td { border-bottom: none; }
+    .week-table tr:hover td { background: rgba(232,201,122,0.025); }
+    .td-bloque { color: var(--gold-dim); font-size: 0.68rem; white-space: nowrap; font-weight: 500; }
+    .td-ideal { color: rgba(122,184,138,0.9); }
+    .td-real  { color: rgba(232,201,122,0.75); }
+    .td-diff  { font-size: 0.68rem; color: rgba(212,112,106,0.8); font-style: italic; }
+    .row-ok .td-diff { color: rgba(122,184,138,0.75); }
+
+    /* ─── Chakra Widget ─────────────────────────────────────────── */
+    .chakra-widget { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; margin: 1.8rem 0; }
+    .chakra-svg-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+    .chakra-svg-title { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+    .chakra-body-svg { max-width: 200px; width: 100%; cursor: default; }
+    .chakra-dot { cursor: pointer; transition: opacity 0.2s; opacity: 0.85; }
+    .chakra-dot:hover { opacity: 1; }
+    .chakra-dot.active { animation: chakraPulse 1.2s ease-in-out infinite; }
+    @keyframes chakraPulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+    .chakra-info { background: var(--surface); border: 1px solid rgba(232,201,122,0.15); border-radius: var(--radius); padding: 1.4rem; display: flex; flex-direction: column; gap: 0.7rem; min-height: 260px; }
+    .chakra-info-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--gold); }
+    .chakra-info-badge { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.75rem; border-radius: 20px; color: #1a1a2e; align-self: flex-start; }
+    .chakra-info-row { display: flex; flex-direction: column; gap: 0.12rem; }
+    .chakra-info-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; }
+    .chakra-info-val { font-size: 0.87rem; color: var(--text); line-height: 1.5; }
+    .chakra-placeholder { color: var(--text-muted); font-size: 0.88rem; font-style: italic; text-align: center; margin: auto; }
+
+    /* ─── Timeline Reflexión Final ───────────────────────────────── */
+    .tl-scroll { overflow-x: auto; padding: 1rem 0 1.5rem; margin: 1.8rem 0; }
+    .tl-scroll::-webkit-scrollbar { height: 4px; }
+    .tl-scroll::-webkit-scrollbar-track { background: transparent; }
+    .tl-scroll::-webkit-scrollbar-thumb { background: rgba(232,201,122,0.3); border-radius: 2px; }
+    .tl-wrap { display: flex; align-items: flex-start; min-width: max-content; padding: 0 1rem; position: relative; }
+    .tl-wrap::before { content: ''; position: absolute; top: 27px; left: 1rem; right: 1rem; height: 2px; background: linear-gradient(to right, transparent, rgba(232,201,122,0.35) 8%, rgba(232,201,122,0.35) 92%, transparent); }
+    .tl-node { display: flex; flex-direction: column; align-items: center; width: 132px; flex-shrink: 0; }
+    .tl-circle { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--gold-dim); background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold); z-index: 1; }
+    .tl-num { font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 0.5rem; }
+    .tl-session-name { font-size: 0.77rem; color: var(--text); font-weight: 600; text-align: center; margin-top: 0.2rem; line-height: 1.3; max-width: 120px; }
+    .tl-phrase { font-size: 0.7rem; color: var(--text-muted); text-align: center; font-style: italic; line-height: 1.4; max-width: 118px; margin-top: 0.25rem; }
+
+    /* ─── Counter Reflexión Final ────────────────────────────────── */
+    .final-counters { display: flex; gap: 1.5rem; justify-content: center; margin: 2.2rem 0; flex-wrap: wrap; }
+    .counter-item { background: var(--surface); border: 1px solid rgba(232,201,122,0.2); border-radius: var(--radius); padding: 1.4rem 2rem; text-align: center; flex: 1; min-width: 140px; }
+    .counter-number { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--gold); display: block; line-height: 1; }
+    .counter-label { font-size: 0.73rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.4rem; display: block; }
+
+    /* ─── Final Quote ────────────────────────────────────────────── */
+    .final-quote { margin: 2.5rem 0 1rem; padding: 1.8rem 2rem; border-left: 3px solid var(--gold); background: rgba(232,201,122,0.05); border-radius: 0 var(--radius) var(--radius) 0; }
+    .final-quote blockquote { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--text); line-height: 1.75; font-style: italic; margin: 0 0 0.7rem; }
+    .final-quote cite { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ─── Back-to-top button ─────────────────────────────────────── */
+    .back-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; border-radius: 50%; background: var(--gold-dim); color: #1a1a2e; border: none; font-size: 1.15rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 18px rgba(0,0,0,0.45); opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s; transform: translateY(14px); z-index: 200; }
+    .back-top.visible { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .back-top:hover { background: var(--gold); }
+
+    /* ─── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+
+      .main { margin-left: 0; }
+
+      .menu-toggle { display: flex; }
+
+      .hero { padding: 5rem 2rem 4rem; }
+      .content { padding: 2.5rem 2rem; }
+      footer { padding: 1.5rem 2rem; }
+
+      .hero-stats { gap: 1rem; }
+      .stat-card { min-width: 100px; padding: 0.75rem 1rem; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title { font-size: 2rem; }
+      .session-card { padding: 1.5rem; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Brand / Author -->
+    <div class="sidebar-brand">
+      <div class="brand-initials">J.A.G</div>
+      <div class="brand-text">
+        <span class="brand-name">J. A. Guzmán</span>
+        <span class="brand-role">Administrativo<br>Ministerio de Culturas</span>
+      </div>
+    </div>
+
+    <div class="sidebar-uni">
+      <span>Externado de Colombia</span><br>
+      Administración de Empresas V
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <p class="nav-label">Sesiones</p>
+      <ul class="nav-list">
+
+        <li>
+          <a href="#sesion-1">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+            </svg>
+            Sesión 1
+            <span class="nav-badge">S1</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#sesion-2">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12h6m-3-3v6M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/>
+            </svg>
+            Sesión 2
+            <span class="nav-badge">S2</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#sesion-3">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+              <path d="M12 8v4l3 3"/>
+            </svg>
+            Sesión 3
+            <span class="nav-badge">S3</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#sesion-4">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+            Sesión 4
+            <span class="nav-badge">S4</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#sesion-5">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3v1m0 16v1M4.22 4.22l.7.7m12.16 12.16.7.7M3 12h1m16 0h1M4.22 19.78l.7-.7M18.36 5.64l.7-.7"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+            Sesión 5
+            <span class="nav-badge">S5</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#sesion-6">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            Sesión 6
+            <span class="nav-badge">S6</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#sesion-7">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>
+            </svg>
+            Sesión 7
+            <span class="nav-badge">S7</span>
+          </a>
+        </li>
+
+        <li style="margin-top:0.4rem;">
+          <a href="#reflexion-final">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+            </svg>
+            Reflexión Final
+          </a>
+        </li>
+
+      </ul>
+    </nav>
+
+    <!-- Divider -->
+    <div class="sidebar-divider"></div>
+
+    <!-- Clock -->
+    <div class="sidebar-clock">
+      <p class="clock-label">Hora actual</p>
+      <div id="clock-display">--:--:--</div>
+      <div id="clock-date">-- / -- / ----</div>
+    </div>
+
+  </aside>
+
+  <!-- Hamburger button (mobile) -->
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MAIN
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="main">
+
+    <!-- ── HERO ──────────────────────────────────────────────── -->
+    <section class="hero" id="inicio">
+
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">Registro Académico · 2026</span>
+      </div>
+
+      <h1 class="hero-title">
+        Bitácora de<br>
+        <em>Crecimiento Personal</em>
+      </h1>
+
+      <p class="hero-subtitle">
+        Manejo del Estrés y la Ira &mdash; Registro Vivo del Proceso
+      </p>
+
+      <div class="hero-quote">
+        <span class="quote-mark">&ldquo;</span>
+        <p>
+          No se aprende en el salón. Se aprende cuando el TransMilenio va lleno,
+          cuando el correo del jefe llega a las 11pm, cuando el parcial es mañana
+          y el grupo no respondió.
+        </p>
+      </div>
+
+      <!-- Author -->
+      <div class="hero-author">
+        <div class="author-avatar">JAG</div>
+        <div class="author-info">
+          <div class="author-name">J. A. Guzmán</div>
+          <div class="author-detail">
+            Administrativo &mdash; Ministerio de Culturas<br>
+            Externado de Colombia · Adm. Empresas V
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-number">7</div>
+          <div class="stat-label">Sesiones</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">12</div>
+          <div class="stat-label">Semanas de práctica</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">40<span style="font-size:1.4rem">+</span></div>
+          <div class="stat-label">Retos aplicados</div>
+        </div>
+      </div>
+
+      <div class="hero-scroll">
+        <span>Explorar</span>
+        <div class="scroll-arrow"></div>
+      </div>
+
+    </section>
+
+    <!-- ── SESSIONS ───────────────────────────────────────────── -->
+    <div class="content">
+
+      <!-- ════════════════════════════════════
+           SESION_1
+      ════════════════════════════════════ -->
+      <article class="session-card" id="sesion-1">
+        <div class="section-header">
+          <div class="session-number">01</div>
+          <div class="section-header-text">
+            <span class="session-tag">Sesión 1</span>
+            <h2 class="session-title">La Respiración Como Ancla</h2>
+            <p class="session-meta">Semana 1 &middot; Técnica 4-7-8 &middot; Box Breathing &middot; Nervio Vago</p>
+          </div>
+        </div>
+
+        <!-- SESION_1 -->
+
+        <div class="session-epigraph">
+          <blockquote>
+            "Entre el estímulo y la respuesta hay un espacio. En ese espacio está nuestro poder."
+            <cite>— Viktor Frankl</cite>
+          </blockquote>
+        </div>
+
+        <div class="theory-section">
+          <h3 class="block-title">Resumen Teórico</h3>
+          <p>La <strong style="color:var(--gold)">respiración diafragmática</strong> —o abdominal— es el patrón respiratorio fisiológicamente óptimo del ser humano. A diferencia de la respiración torácica superficial que adoptamos bajo estrés crónico, la respiración diafragmática activa el músculo diafragma de forma plena, permitiendo que los pulmones se expandan completamente. Esto incrementa el intercambio gaseoso, reduce la frecuencia cardiaca basal y activa el sistema nervioso parasimpático: el "modo calma" del organismo.</p>
+          <p>La <strong style="color:var(--gold)">técnica 4-7-8</strong>, popularizada por el Dr. Andrew Weil, propone un ciclo estructurado de tres fases: inhalar por la nariz durante 4 segundos, sostener el aire durante 7 segundos y exhalar lentamente por la boca durante 8 segundos. La fase de retención es el elemento diferencial: durante esos 7 segundos, el dióxido de carbono acumulado estimula receptores en el tronco del encéfalo que moderan la respuesta de estrés. La exhalación extendida activa el reflejo de Hering-Breuer y propicia un estado de calma profunda.</p>
+          <p>La <strong style="color:var(--gold)">respiración cuadrada</strong> —box breathing— fue adoptada por fuerzas de élite como los Navy SEALs para estabilizar el estado mental antes de situaciones de alto riesgo. El patrón es simétrico: 4 segundos inhalar, 4 retener, 4 exhalar, 4 retener vacío. Su fortaleza está en la predictibilidad: el conteo mental ocupa el córtex prefrontal, desplazando los pensamientos catastróficos propios del estado de alerta. Ambas técnicas comparten el principio fundamental: regular el ritmo respiratorio es regular el ritmo mental.</p>
+          <p>El <strong style="color:var(--gold)">nervio vago</strong> es el décimo par craneal y el eje principal del sistema nervioso parasimpático. Cuando respiramos lenta y profundamente, estimulamos sus ramas torácicas y abdominales, lo que genera una señal que inhibe la amígdala y reduce la secreción de cortisol y adrenalina por las glándulas suprarrenales. Este ciclo hormonal, si no se interrumpe, mantiene el cuerpo en estado de alerta sostenida. La respiración consciente es, literalmente, una palanca de acceso voluntario al sistema nervioso autónomo: el único proceso fisiológico que puede ser tanto automático como deliberadamente controlado.</p>
+        </div>
+
+        <div class="diary-section">
+          <h3 class="block-title">Diario de Aplicación</h3>
+          <div class="diary-list">
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Lunes</span>
+                <span class="diary-emotion-tag">Vergüenza · Ira</span>
+              </div>
+              <p>Arranqué el día mal. El TransMilenio de la 116 iba lleno a reventar —de esos llenos en que uno llega sudado y ya con los nervios de punta antes de hacer nada—. Llegué al Ministerio a las 8:20, veinte minutos tarde para la reunión de coordinación. Mi jefa me miró desde la cabecera cuando empujé la puerta. Ese tipo de mirada que no necesita palabras. Me senté y sentí el calor en el cuello, ese calor vergüenza-ira mezclados. Al terminar la reunión, fui al baño antes de volver al escritorio. Me miré al espejo e hice el ciclo: cuatro segundos dentro, siete sostenido, ocho fuera. Tres veces. El calor bajó. No desapareció, pero bajó. Fui capaz de trabajar.</p>
+              <span class="diary-note">Primera aplicación real. Baño del Ministerio, 8:40am.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Martes</span>
+                <span class="diary-emotion-tag">Presión · Ansiedad de rendimiento</span>
+              </div>
+              <p>Parcial de Estadística II en el Externado. Había estudiado, pero la presión de "si me va mal pierdo el promedio" me tenía el estómago apretado desde el desayuno. Antes de que el profesor repartiera los exámenes, hice respiración en el pupitre. Intenté disimular —tampoco quería parecer raro en el salón—. Respiré con el pecho más que con el abdomen, porque en esas condiciones todo se vuelve más difícil de controlar. Pero algo ayudó. Entré al parcial con menos ruido en la cabeza. No sé si fue la respiración o solo el efecto placebo de hacer algo intencional. En este momento no me importa cuál: funcionó.</p>
+              <span class="diary-note">Respiré torácico, no diafragmático. Practicar la técnica correcta primero.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Miércoles</span>
+                <span class="diary-emotion-tag">Tensión · Aplicación imperfecta</span>
+              </div>
+              <p>Llamada tensa. El proveedor de logística para el evento cultural del Ministerio avisó que se caía a tres días del lanzamiento. Soy el enlace con ese proveedor. La presión cayó sobre mí. Durante la llamada intenté aplicar la respiración —discretamente, entre frases, tratando de que no sonara a que estaba suspirando—. La voz me tembló igual. En algún punto dije algo cortante que no debí decir. Colgué y me quedé mirando el teléfono. La respiración no fue magia. Pero sí noté que no perdí el hilo de lo que tenía que comunicar, que no colgué gritando. Eso también cuenta.</p>
+              <span class="diary-note">Lo anoto sin maquillar. Imperfecto también es dato.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Jueves</span>
+                <span class="diary-emotion-tag">Presencia · Apertura</span>
+              </div>
+              <p>Segunda sesión del curso. Antes de entrar al aula virtual, hice tres ciclos de respiración en mi cuarto con los audífonos puestos. Llegué diferente a la sesión. No sé cómo explicarlo exactamente —no llegué feliz ni entusiasmado—, llegué <em>presente</em>. Escuché más. Participé en el chat. El profesor dijo algo sobre la ventana de tolerancia emocional que me resonó directamente con la semana que había tenido. Anoté eso en el cuaderno. Creo que la respiración antes de entrar fue una señal que le di a mi cuerpo: esto importa, estoy aquí.</p>
+              <span class="diary-note">Primera vez que noto la diferencia antes/después en un contexto de clase.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Viernes &mdash; Noche</span>
+                <span class="diary-emotion-tag">Insomnio · Loop mental</span>
+              </div>
+              <p>No podía dormir. Las 12:30am, la semana entera revoloteando en la cabeza: el proveedor, el parcial, la mirada de mi jefa, la tarea que no terminé. El clásico loop. Decidí no pelear contra el insomnio y apliqué la respiración en la cama, con los ojos cerrados, en la oscuridad. Los primeros dos ciclos fueron torpes —me perdía el conteo, la mente se iba—. Al quinto o sexto ciclo algo cedió. No sé en qué momento me quedé dormido, pero a los 20 minutos según el reloj del teléfono ya no estaba despierto. No fue dramático. Fue silencioso. Eso fue suficiente.</p>
+              <span class="diary-note">Aplicación nocturna confirmada. Funciona incluso ejecutada torpemente.</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="widget-section">
+          <h3 class="block-title">Práctica Guiada &mdash; Técnica 4-7-8</h3>
+          <div class="breath-widget">
+            <p class="breath-technique-label">Técnica 4 &mdash; 7 &mdash; 8</p>
+            <div class="breath-circle-wrap">
+              <div class="breath-ring-outer"></div>
+              <div class="breath-ring"></div>
+              <div class="breath-circle" id="breath-circle">
+                <span class="breath-count" id="breath-count">&mdash;</span>
+              </div>
+            </div>
+            <div class="breath-info">
+              <div class="breath-phase" id="breath-phase">Listo para comenzar</div>
+              <div class="breath-instruction" id="breath-instruction">Inhala 4 &middot; Sostén 7 &middot; Exhala 8</div>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="breath-progress"></div>
+            </div>
+            <div class="breath-controls">
+              <button class="breath-btn" id="breath-start">Iniciar</button>
+              <button class="breath-btn" id="breath-reset">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="learn-section">
+          <h3 class="block-title">Aprendizaje Consolidado</h3>
+          <p>Lo que más me sorprendió de esta semana no fue que la respiración "funcionara" en situaciones grandes —el parcial, la llamada tensa—, sino que funcionara en las pequeñas: el baño del Ministerio, la cama a medianoche. Siempre pensé que estas técnicas eran para meditadores con alfombra de yoga, no para alguien que se baja del TransMilenio sudado. Estaba equivocado. La respiración no requiere condiciones perfectas; las <em>crea</em>. Eso cambia la ecuación.</p>
+          <p>También aprendí que "imperfecto" es parte del proceso. La llamada del miércoles fue un ejemplo: la voz tembló, dije algo cortante. Pero no perdí el hilo. La técnica no me convirtió en otra persona; me dio unos segundos extra entre el estímulo y la respuesta —exactamente lo que describe Frankl—. Con esos segundos, tomé mejores decisiones que sin ellos. Eso es suficiente para seguir practicando.</p>
+        </div>
+
+      </article>
+
+
+      <!-- ════════════════════════════════════
+           SESION_2
+      ════════════════════════════════════ -->
+      <article class="session-card" id="sesion-2">
+        <div class="section-header">
+          <div class="session-number">02</div>
+          <div class="section-header-text">
+            <span class="session-tag">Sesión 2</span>
+            <h2 class="session-title">Las 6 Raíces de Todo lo que Siento</h2>
+            <p class="session-meta">Semana 2 &middot; Emociones Primarias &middot; Paul Ekman &middot; Affect Labeling</p>
+          </div>
+        </div>
+
+        <!-- SESION_2 -->
+
+        <div class="session-epigraph">
+          <blockquote>
+            "Las emociones son mensajeras, no enemigas."
+            <cite>— Brené Brown</cite>
+          </blockquote>
+        </div>
+
+        <div class="theory-section">
+          <h3 class="block-title">Resumen Teórico</h3>
+          <p>El psicólogo <strong style="color:var(--gold)">Paul Ekman</strong>, tras décadas de investigación transcultural, identificó seis emociones que considera universales: alegría, tristeza, ira, miedo, sorpresa y asco. La evidencia de Ekman descansa en un hallazgo contundente: las expresiones faciales asociadas a estas emociones son reconocidas de manera consistente por personas de culturas radicalmente distintas —incluidas tribus aisladas de Papúa Nueva Guinea sin contacto con medios occidentales—. Esto sugiere que estas emociones tienen un sustrato evolutivo profundo y no son aprendidas culturalmente.</p>
+          <p>Cada una de las seis emociones cumple una <strong style="color:var(--gold)">función adaptativa específica</strong> que favoreció la supervivencia de la especie. El miedo moviliza recursos para escapar de un depredador; la ira restituye límites violados; el asco protege de contaminantes físicos y morales; la tristeza señala pérdida y convoca apoyo social; la alegría refuerza conductas beneficiosas; la sorpresa orienta la atención rápidamente hacia lo inesperado. Entender las emociones como mensajeras con función —no como interferencias del pensamiento racional— cambia radicalmente cómo nos relacionamos con ellas.</p>
+          <p>Las expresiones faciales de las emociones básicas involucran patrones musculares específicos e involuntarios —los llamados Action Units del <strong style="color:var(--gold)">FACS</strong> que Ekman sistematizó—. Sin embargo, existe una diferencia crucial entre <em>sentir</em> una emoción y poder <em>identificarla</em>. Muchas personas tienen una rica vida emocional subterránea que procesan en términos corporales —tensión, calor, peso, vacío— sin haberla nombrado. El primer paso hacia la regulación emocional no es controlar lo que se siente, sino saber nombrarlo: ¿estoy irritado o estoy asustado? ¿Es tristeza o es frustración? El diagnóstico precede al tratamiento.</p>
+          <p>La investigación en neurociencia afectiva, particularmente los trabajos de Matthew Lieberman en UCLA, demuestra que poner nombre a una emoción reduce su intensidad fisiológica. El proceso —conocido como <strong style="color:var(--gold)">affect labeling</strong>— activa la corteza prefrontal ventrolateral al tiempo que inhibe la respuesta de la amígdala. En términos simples: decir "estoy sintiendo ira" interrumpe el secuestro amigdalar y devuelve el control al pensamiento racional. No elimina la emoción, sino que reduce su carga. Es la diferencia entre que la emoción te arrastre y que la emoción te informe.</p>
+        </div>
+
+        <div class="diary-section">
+          <h3 class="block-title">Diario de Aplicación</h3>
+          <div class="diary-list">
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Lunes</span>
+                <span class="diary-emotion-tag">IRA &mdash; Injusticia laboral</span>
+              </div>
+              <p>Durante la reunión de seguimiento, mi compañero Sebastián presentó los avances del informe de gestión cultural como si fueran suyos. Yo había pasado el fin de semana construyendo esas tablas de indicadores. Vi el nombre de él en la presentación. Sentí algo caliente en el pecho que me subió a la garganta. Antes habría actuado de inmediato —una interrupción cortante, o peor, el silencio resentido de días—. Esta vez lo identifiqué primero: <em>es ira</em>. Ira específica, con destinatario claro, frente a una injusticia real. Eso me dio tres segundos. En esos tres segundos decidí hablar con él después, en privado, no ahí. Lo hice. No fue cómodo, pero fue mejor que explotar en público.</p>
+              <span class="diary-note">Nombrar la emoción primero evitó una escena. Eso es concreto y verificable.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Miércoles</span>
+                <span class="diary-emotion-tag">MIEDO &mdash; Exposición oral</span>
+              </div>
+              <p>Exposición oral en Finanzas Corporativas con el profesor Rondón —el que reprueba el 40% del curso sin pestañear—. Desde el martes en la noche tenía el estómago revuelto. Ese estado difuso que siempre llamaba "nervios" o "ansiedad", esta semana lo identifiqué con más precisión: era <em>miedo</em>. Miedo a quedar en ridículo, a no saber responder, a la nota. Nombrarlo no lo hizo desaparecer, pero sí lo hizo manejable. Ya no era una nube difusa, sino un objeto con bordes. La exposición salió bien. No perfecta, pero bien.</p>
+              <span class="diary-note">"Nervios" → "miedo". El cambio de palabra cambió algo en la cabeza.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Jueves</span>
+                <span class="diary-emotion-tag">SORPRESA &mdash; Felicitación inesperada</span>
+              </div>
+              <p>El director general del Ministerio me llamó al despacho. Asumí que era algo administrativo. Me felicitó por el proyecto de inventario del patrimonio inmaterial —un trabajo que lleva tres meses y que ya estaba asumiendo como invisible—. No supe qué cara poner. Literalmente dos segundos sin respuesta. Eso era <em>sorpresa pura</em>: un estímulo que mi cerebro no había anticipado. Después vino la alegría, pero primero fue sorpresa. Por primera vez noté la secuencia. Antes todo se hubiera fundido en "algo bueno pasó".</p>
+              <span class="diary-note">Primera vez que noto la secuencia: sorpresa → alegría. El vocabulario abre la percepción.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Viernes</span>
+                <span class="diary-emotion-tag">ASCO &mdash; Reunión política</span>
+              </div>
+              <p>Reunión de coordinación interinstitucional. Tres funcionarios de alto rango hablaron durante cuarenta minutos sin decir nada concreto. Palabras grandes, compromisos vacíos, autobombo. Sentí una incomodidad que no era aburrimiento ni ira —era algo más visceral, como querer salir del cuarto—. Eso es <em>asco moral</em>. Ekman lo menciona: el asco no es solo ante estímulos físicos, también ante violaciones éticas percibidas. Lo anoté. No lo actué. Pero saber que tenía nombre cambió algo: dejé de sentirme culpable por sentirlo.</p>
+              <span class="diary-note">El asco moral existe y tiene nombre. Dejar de sentirse culpable por él ya es algo.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Domingo &mdash; Noche</span>
+                <span class="diary-emotion-tag">TRISTEZA &mdash; Agotamiento anticipado</span>
+              </div>
+              <p>Semana siguiente brutal: auditoría en el Ministerio, parcial de Derecho Comercial, presentación grupal en Gestión Humana con un grupo que no ha respondido el chat. Me senté en la cama y lo que sentí no era ansiedad ni ira —era <em>tristeza</em>. Tristeza sorda, del tipo que viene cuando uno está agotado de antemano. La identifiqué, la dejé estar, no la dramaticé. Escribí dos líneas en el cuaderno. Tomé agua. Me dormí antes de las 11. Nombrar la tristeza no la eliminó. Pero la hizo menos pesada.</p>
+              <span class="diary-note">Sin dramatismo. Solo nombrándola. Eso también es manejo.</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="widget-section">
+          <h3 class="block-title">Las 6 Emociones Primarias &mdash; Rueda de Ekman</h3>
+          <div class="emotion-wheel-container">
+            <p class="emotion-wheel-hint">Pasa el cursor sobre cada segmento</p>
+            <div class="emotion-wheel-wrap">
+              <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                <polygon class="emotion-segment" data-emotion="ira"
+                  points="150,150 46,90 150,30" fill="#c4534e" stroke="#1a1a2e" stroke-width="2.5"/>
+                <polygon class="emotion-segment" data-emotion="alegria"
+                  points="150,150 150,30 254,90" fill="#d4a832" stroke="#1a1a2e" stroke-width="2.5"/>
+                <polygon class="emotion-segment" data-emotion="sorpresa"
+                  points="150,150 254,90 254,210" fill="#d4834a" stroke="#1a1a2e" stroke-width="2.5"/>
+                <polygon class="emotion-segment" data-emotion="asco"
+                  points="150,150 254,210 150,270" fill="#5a9e74" stroke="#1a1a2e" stroke-width="2.5"/>
+                <polygon class="emotion-segment" data-emotion="tristeza"
+                  points="150,150 150,270 46,210" fill="#4e78b8" stroke="#1a1a2e" stroke-width="2.5"/>
+                <polygon class="emotion-segment" data-emotion="miedo"
+                  points="150,150 46,210 46,90" fill="#6e8fb8" stroke="#1a1a2e" stroke-width="2.5"/>
+                <circle cx="150" cy="150" r="34" fill="#16213e" stroke="rgba(232,201,122,0.4)" stroke-width="1.5"/>
+                <text x="150" y="145" text-anchor="middle" dominant-baseline="middle"
+                  fill="#c4a84f" font-family="serif" font-size="7.5" font-style="italic">Paul</text>
+                <text x="150" y="157" text-anchor="middle" dominant-baseline="middle"
+                  fill="#c4a84f" font-family="serif" font-size="7.5" font-style="italic">Ekman</text>
+                <text class="emotion-label-text" x="112" y="85">Ira</text>
+                <text class="emotion-label-text" x="188" y="85">Alegría</text>
+                <text class="emotion-label-text" x="221" y="150">Sorpresa</text>
+                <text class="emotion-label-text" x="188" y="215">Asco</text>
+                <text class="emotion-label-text" x="112" y="215">Tristeza</text>
+                <text class="emotion-label-text" x="79" y="150">Miedo</text>
+              </svg>
+            </div>
+            <div class="emotion-info-panel" id="emotion-info">
+              <div class="emotion-info-name" id="emo-name">Selecciona una emoción</div>
+              <div class="emotion-info-desc" id="emo-desc">Pasa el cursor sobre los segmentos del hexágono para explorar cada emoción primaria según la teoría de Paul Ekman.</div>
+              <div class="emotion-info-example" id="emo-example" style="display:none"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="learn-section">
+          <h3 class="block-title">Aprendizaje Consolidado</h3>
+          <p>Aprender a nombrar las emociones cambió la textura de mi semana. Antes de esta sesión, operaba con dos o tres categorías: "bien", "mal", y "estresado". Ahora tengo un vocabulario más preciso: ira, miedo, sorpresa, asco, tristeza, alegría —y empiezo a notar sus mezclas y secuencias—. No es un ejercicio académico. Cuando identifiqué la ira frente a Sebastián, esa precisión me dio tiempo para actuar mejor. El lenguaje no solo describe la experiencia; la organiza.</p>
+          <p>Lo que más me impacta es el concepto de affect labeling: que poner nombre a una emoción reduce su intensidad en el cerebro. No es metáfora, es neurociencia. Y si es así, entonces el vocabulario emocional es una herramienta de regulación tan real como la respiración. Empiezo a entender por qué este curso se llama "manejo": no se trata de eliminar las emociones, sino de aprender a manejarlas —a sacarles información sin que te arrastren—.</p>
+        </div>
+
+      </article>
+
+
+      <!-- ════════════════════════════════════
+           SESION_3
+      ════════════════════════════════════ -->
+      <article class="session-card" id="sesion-3">
+        <div class="section-header">
+          <div class="session-number">03</div>
+          <div class="section-header-text">
+            <span class="session-tag">Sesión 3</span>
+            <h2 class="session-title">Detrás de Cada Emoción, Otra Emoción</h2>
+            <p class="session-meta">Semana 3 &middot; Emociones Secundarias &middot; Rueda de Plutchik &middot; Culpa vs. Vergüenza</p>
+          </div>
+        </div>
+
+        <!-- SESION_3 -->
+
+        <div class="session-epigraph">
+          <blockquote>
+            "La vergüenza es el miedo de no ser suficiente."
+            <cite>— Brené Brown</cite>
+          </blockquote>
+        </div>
+
+        <div class="theory-section">
+          <h3 class="block-title">Resumen Teórico</h3>
+          <p>Las <strong style="color:var(--gold)">emociones secundarias</strong> no son emociones de menor importancia, sino construcciones más complejas edificadas sobre las primarias a través de la combinación, la evaluación cognitiva y el filtro cultural. Robert Plutchik describe cómo las emociones básicas se mezclan para producir estados más matizados: la anticipación combinada con el miedo genera ansiedad; la ira mezclada con el asco produce desprecio; la tristeza combinada con la sorpresa deriva en decepción. Estas mezclas no son arbitrarias, sino patrones que la mente genera de forma relativamente consistente frente a situaciones específicas.</p>
+          <p>La <strong style="color:var(--gold)">Rueda de las Emociones de Plutchik</strong> (1980) organiza las emociones en ocho dimensiones primarias dispuestas en pares opuestos: alegría vs tristeza, miedo vs ira, anticipación vs sorpresa, asco vs confianza. Las emociones secundarias se ubican entre los pétalos, representando la mezcla de dos adyacentes. El modelo también refleja intensidad: la ira en su forma más intensa es furia; en su forma más leve, irritación. Esta doble dimensión —mezcla e intensidad— hace de la rueda una herramienta potente para mapear estados emocionales complejos que, sin vocabulario, quedarían reducidos a un vago "estar mal".</p>
+          <p>La <strong style="color:var(--gold)">socialización</strong> es el proceso por el cual el entorno moldea qué emociones son permitidas, cómo expresarlas y cuáles deben suprimirse. Las emociones sociales —vergüenza, culpa, orgullo, envidia— no tienen una expresión facial universal como las seis de Ekman, sino que se aprenden a través de la familia, la cultura y el contexto institucional. La <strong style="color:var(--gold)">culpa</strong> dice "hice algo malo"; la <strong style="color:var(--gold)">vergüenza</strong> dice "soy algo malo". Esta distinción tiene implicaciones profundas en la regulación emocional: la culpa puede motivar corrección, la vergüenza sin elaboración tiende a paralizar o a producir reacciones defensivas.</p>
+          <p>Bajo situaciones de alta presión —deadlines laborales simultáneos con compromisos académicos, conflictos interpersonales superpuestos con tensiones financieras—, raramente experimentamos una emoción pura. Lo que sentimos es una <strong style="color:var(--gold)">mezcla dinámica</strong> que puede cambiar de segundo a segundo. La frustración puede coexistir con el miedo; ambas pueden estar teñidas de vergüenza. El desafío no es simplificar esta complejidad, sino desarrollar la capacidad de tolerar la ambigüedad emocional: saber que se puede sentir admiración y resentimiento por la misma persona al mismo tiempo sin que eso sea una contradicción patológica, sino una señal de madurez emocional en desarrollo.</p>
+        </div>
+
+        <div class="diary-section">
+          <h3 class="block-title">Diario de Aplicación</h3>
+          <div class="diary-list">
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Lunes &mdash; Miércoles</span>
+                <span class="diary-emotion-tag">FRUSTRACIÓN — Capas acumuladas</span>
+              </div>
+              <p>Esta semana fue la definición de <em>death by a thousand cuts</em>. En el Ministerio: tres reuniones canceladas el lunes a las 10pm y reprogramadas simultáneamente para el martes, cuando yo tenía que entregar el trabajo de Gerencia Estratégica. No era ira, o no era <em>solo</em> ira. Había algo más difuso: la sensación de que por más que uno organice, el contexto siempre va a desorganizar. Eso es impotencia. Y debajo de la impotencia había cansancio acumulado, y debajo del cansancio había algo que se parece al abandono —la sensación de que las cosas suceden <em>a</em> uno, no <em>con</em> uno—. Identificar esas capas no resolvió las reuniones. Pero sí evitó que tratara ese estado como "estar mal" y en cambio lo nombrara con más precisión: frustración estratificada.</p>
+              <span class="diary-note">La frustración tiene capas. Nombrar cada una cambia lo que se le puede pedir.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Martes</span>
+                <span class="diary-emotion-tag">CULPA vs. VERGÜENZA — Parcial de Derecho</span>
+              </div>
+              <p>El parcial de Derecho Comercial salió peor de lo esperado. Lo cual habría sido razonable si no hubiera estudiado. Pero sí estudié: el domingo completo, resúmenes, repaso de casos. La culpa que apareció después no era sobre la preparación —era sobre el rendimiento en el momento. "Sé que lo sabía y no lo pude demostrar." Eso es culpa aplicada a la actuación, no al esfuerzo. Distinto. La culpa decía: <em>debiste haber podido más</em>. La vergüenza —que también estuvo— decía: <em>no eres tan bueno como creías</em>. Tuve que separarlas porque se sentían iguales pero pedían cosas distintas: la culpa pedía ajustar el método; la vergüenza pedía compasión.</p>
+              <span class="diary-note">Culpa = "hice algo mal" → acción correctiva. Vergüenza = "soy algo mal" → compasión primero.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Jueves</span>
+                <span class="diary-emotion-tag">AMBIVALENCIA — Envidia + Admiración</span>
+              </div>
+              <p>Mi compañera Valentina recibió una asignación especial —todos sabíamos que era un trampolín a un cargo mejor—. La primera reacción fue algo que preferí no nombrar en el momento. En el bus de regreso lo analicé: no era ira pura ni tristeza pura. Era envidia con admiración mezcladas, que es lo más incómodo porque uno no sabe si alegrarse o resentirse. Debajo de la envidia había inseguridad: ¿por qué a ella y no a mí? ¿Qué no estoy haciendo? Debajo de la admiración había esperanza: si ella puede, el camino existe. Dos emociones opuestas, la misma situación, al mismo tiempo. Eso es ambivalencia emocional y es completamente normal.</p>
+              <span class="diary-note">La ambivalencia no es incoherencia. Es complejidad. Nombrarla la hace tolerable.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Viernes — Clase</span>
+                <span class="diary-emotion-tag">VERGÜENZA — Corrección en público</span>
+              </div>
+              <p>En la socialización del trabajo grupal de Gestión Humana, confundí dos conceptos frente al profesor y al grupo. La corrección fue pedagógica, no agresiva. Pero la vergüenza fue inmediata, física —el calor en la cara, la mirada que busca el techo—. Y la vergüenza decía: <em>no deberías haber hablado, eres menos capaz de lo que pensabas</em>. Lo interesante es que pude identificarla como vergüenza, no como "quedar en ridículo". Porque "quedar en ridículo" es un evento. La vergüenza es la emoción que lo procesa. Y si sé que es vergüenza, puedo trabajarla: reconocerla, no alimentarla, y volver a participar. Si solo lo llamo "quedar en ridículo", lo que hago es huir.</p>
+              <span class="diary-note">Nombrar vergüenza en lugar de "ridículo" cambia la respuesta posible.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Domingo — Noche</span>
+                <span class="diary-emotion-tag">ANSIEDAD ANTICIPATORIA — Mezcla difusa</span>
+              </div>
+              <p>El domingo fue raro. No había un peligro concreto, ninguna tarea sin hacer, ningún conflicto pendiente. Y aun así había un estado de alerta difuso, como si algo fuera a pasar. Eso es ansiedad anticipatoria y sus componentes son claros cuando uno los separa: miedo vago a lo desconocido de la semana, algo de tristeza por el fin del descanso, irritación latente sin destinatario. Tres emociones mezcladas en un estado que, sin vocabulario, simplemente llamo "angustia de domingo". Con vocabulario, puedo hablar con cada una por separado: al miedo le digo que no hay amenaza concreta ahora; a la tristeza le doy espacio; a la irritación le pregunto de dónde viene. No se resuelven, pero pierden densidad.</p>
+              <span class="diary-note">La "angustia de domingo" tiene tres emociones adentro. Hablar con cada una por separado.</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="widget-section">
+          <h3 class="block-title">Árbol de Emociones — Primarias y Secundarias</h3>
+          <div class="emo-tree-container">
+            <p class="emo-tree-hint">Haz clic sobre una emoción primaria para ver sus derivadas</p>
+            <div class="emo-tree-grid">
+
+              <div class="emo-branch" id="eb-ira">
+                <button class="emo-primary" style="--ec:#c4534e;border-color:#c4534e55;color:#e8a0a0">
+                  Ira <span class="emo-caret">▼</span>
+                </button>
+                <div class="emo-children">
+                  <span class="emo-child">Frustración</span>
+                  <span class="emo-child">Indignación</span>
+                  <span class="emo-child">Celos</span>
+                  <span class="emo-child">Resentimiento</span>
+                  <span class="emo-child">Irritación</span>
+                </div>
+              </div>
+
+              <div class="emo-branch" id="eb-alegria">
+                <button class="emo-primary" style="border-color:#d4a83255;color:#e8c97a">
+                  Alegría <span class="emo-caret">▼</span>
+                </button>
+                <div class="emo-children">
+                  <span class="emo-child">Serenidad</span>
+                  <span class="emo-child">Gratitud</span>
+                  <span class="emo-child">Orgullo</span>
+                  <span class="emo-child">Euforia</span>
+                  <span class="emo-child">Esperanza</span>
+                </div>
+              </div>
+
+              <div class="emo-branch" id="eb-tristeza">
+                <button class="emo-primary" style="border-color:#4e78b855;color:#8aaad4">
+                  Tristeza <span class="emo-caret">▼</span>
+                </button>
+                <div class="emo-children">
+                  <span class="emo-child">Melancolía</span>
+                  <span class="emo-child">Desilusión</span>
+                  <span class="emo-child">Soledad</span>
+                  <span class="emo-child">Duelo</span>
+                  <span class="emo-child">Nostalgia</span>
+                </div>
+              </div>
+
+              <div class="emo-branch" id="eb-miedo">
+                <button class="emo-primary" style="border-color:#6e8fb855;color:#9ab0cc">
+                  Miedo <span class="emo-caret">▼</span>
+                </button>
+                <div class="emo-children">
+                  <span class="emo-child">Ansiedad</span>
+                  <span class="emo-child">Inseguridad</span>
+                  <span class="emo-child">Vergüenza</span>
+                  <span class="emo-child">Timidez</span>
+                  <span class="emo-child">Pánico</span>
+                </div>
+              </div>
+
+              <div class="emo-branch" id="eb-sorpresa">
+                <button class="emo-primary" style="border-color:#d4834a55;color:#e8a070">
+                  Sorpresa <span class="emo-caret">▼</span>
+                </button>
+                <div class="emo-children">
+                  <span class="emo-child">Asombro</span>
+                  <span class="emo-child">Perplejidad</span>
+                  <span class="emo-child">Impresión</span>
+                  <span class="emo-child">Desconcierto</span>
+                  <span class="emo-child">Admiración</span>
+                </div>
+              </div>
+
+              <div class="emo-branch" id="eb-asco">
+                <button class="emo-primary" style="border-color:#5a9e7455;color:#8ac4a0">
+                  Asco <span class="emo-caret">▼</span>
+                </button>
+                <div class="emo-children">
+                  <span class="emo-child">Repulsión</span>
+                  <span class="emo-child">Desprecio</span>
+                  <span class="emo-child">Aburrimiento</span>
+                  <span class="emo-child">Indiferencia</span>
+                  <span class="emo-child">Rechazo moral</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="learn-section">
+          <h3 class="block-title">Aprendizaje Consolidado</h3>
+          <p>Lo que esta sesión me enseñó es que la precisión emocional no es un lujo intelectual, sino una herramienta práctica. Antes, cualquier estado negativo difuso era simplemente "estar mal". Ahora puedo distinguir si lo que siento es culpa o vergüenza, frustración o tristeza, envidia o admiración suprimida. Esa distinción no solo es más honesta; es más eficiente. La culpa pide acción correctiva. La vergüenza pide compasión. La envidia pide autoconocimiento. Tratar los tres con la misma respuesta —"supéralo"— es ignorar la información específica que cada uno trae.</p>
+          <p>La ambivalencia emocional fue el descubrimiento más importante de la semana. Siempre asumí que sentir admiración y resentimiento por la misma persona era una señal de que algo estaba mal en mí. Ahora entiendo que es una respuesta normal ante situaciones complejas. El problema no es la ambivalencia, sino la intolerancia hacia ella: la tendencia a simplificar porque la complejidad incomoda. Aprender a tolerar sentir dos cosas al mismo tiempo es, probablemente, uno de los avances más concretos de este proceso.</p>
+        </div>
+
+      </article>
+
+
+      <!-- ════════════════════════════════════
+           SESION_4
+      ════════════════════════════════════ -->
+      <article class="session-card" id="sesion-4">
+        <div class="section-header">
+          <div class="session-number">04</div>
+          <div class="section-header-text">
+            <span class="session-tag">Sesión 4</span>
+            <h2 class="session-title">El Lugar Que Nadie Me Puede Quitar</h2>
+            <p class="session-meta">Semana 4 &middot; Visualización Creativa &middot; Ensayo Mental &middot; Lugar Seguro</p>
+          </div>
+        </div>
+
+        <!-- SESION_4 -->
+
+        <div class="session-epigraph">
+          <blockquote>
+            "La mente no distingue entre lo que imagina vívidamente y lo que experimenta."
+            <cite>— Maxwell Maltz</cite>
+          </blockquote>
+        </div>
+
+        <div class="theory-section">
+          <h3 class="block-title">Resumen Teórico</h3>
+          <p>La <strong style="color:var(--gold)">visualización creativa</strong>, desarrollada sistemáticamente por Shakti Gawain en su obra de 1978, es la práctica de usar la imaginación de forma deliberada para crear imágenes mentales que influyan en estados emocionales, comportamientos y resultados. La premisa fundamental es que la mente tiene la capacidad de generar experiencias internas con suficiente riqueza sensorial como para activar los mismos circuitos neurales que activa la experiencia real. No se trata de pensamiento mágico, sino de un uso intencional de la función imaginativa para preparar el sistema nervioso ante situaciones futuras.</p>
+          <p>Estudios de neuroimagen han demostrado consistentemente que imaginarse realizando una acción activa las mismas regiones motoras y sensoriales del cerebro que la ejecución real. El experimento clásico de Guang Yue y Kelly Cole (1992) mostró que personas que solo imaginaban hacer ejercicios de fuerza muscular aumentaban su fuerza en un 22%, comparado con un 30% del grupo que los hacía físicamente. En el contexto del manejo del estrés, esto significa que visualizar una situación estresante —una exposición oral, una reunión difícil— con calma y eficacia <strong style="color:var(--gold)">prepara al sistema nervioso de forma real y medible</strong>.</p>
+          <p>La técnica del <strong style="color:var(--gold)">lugar seguro</strong> es un protocolo ampliamente usado en psicoterapia —especialmente en EMDR y terapia cognitivo-conductual— que consiste en construir mentalmente un espacio de calma al que la mente puede regresar cuando el estrés se activa. No es una fantasía de escape, sino un ancla regulatoria: un espacio mental con suficiente detalle sensorial —colores, texturas, olores, sonidos— como para activar una respuesta de calma real en el sistema nervioso. La especificidad del lugar importa: un espacio con historia personal tiene mucho más poder de activación que uno genérico.</p>
+          <p>Gabriele Oettingen, investigadora de NYU, encontró que visualizar solo el éxito final puede ser contraproducente: el cerebro procesa el logro como ya obtenido y reduce la motivación. La técnica más efectiva combina la visualización positiva del objetivo con la <strong style="color:var(--gold)">visualización del proceso</strong> —incluyendo los obstáculos y la respuesta a ellos—. En el manejo del estrés, esto se traduce en visualizar no solo la reunión que sale bien, sino el momento específico en que se siente la tensión y se responde con calma. El proceso, no solo el resultado.</p>
+        </div>
+
+        <div class="diary-section">
+          <h3 class="block-title">Diario de Aplicación</h3>
+          <div class="diary-list">
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Lunes — Preparación</span>
+                <span class="diary-emotion-tag">Ensayo mental — Reunión difícil</span>
+              </div>
+              <p>El lunes había una reunión con tres dependencias en conflicto por competencias sobre el mismo proyecto. Yo tenía que moderar. El domingo en la noche visualicé la sala: me vi entrando con calma, respirando antes de abrir la boca, respondiendo preguntas difíciles sin defensividad. Visualicé el momento más tenso —cuando el representante de la Dirección de Patrimonio interrumpe— y me vi pausar antes de responder. La reunión del lunes fue mejor de lo esperado. No idílica, pero manejable. El momento que había visualizado sucedió casi exactamente. Y porque ya lo había "vivido" mentalmente, no me desestabilizó.</p>
+              <span class="diary-note">Primera confirmación empírica: el ensayo mental cambió la respuesta en el momento real.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Martes — Noche previa al parcial</span>
+                <span class="diary-emotion-tag">Visualización de proceso — Estadística</span>
+              </div>
+              <p>La noche anterior al parcial de Estadística, visualicé resolver los ejercicios. No el resultado final —no me visualicé recibiendo una nota—, sino el <em>proceso</em>: abrir el examen, leer el primer punto, respirar, escribir los pasos uno a uno. Visualicé también el momento de bloqueo —cuando no sé cómo arrancar— y me vi saltar al siguiente punto y volver. El parcial salió diferente. El primer punto lo resolví de una manera que no habría hecho sin ese ensayo mental previo. No sé cuánto fue la visualización y cuánto el estudio, pero el estado mental era distinto: menos pánico, más proceso.</p>
+              <span class="diary-note">Visualizar el proceso, incluyendo el bloqueo y la respuesta a él. Eso fue lo que cambió.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Miércoles — TransMilenio</span>
+                <span class="diary-emotion-tag">Visualización proactiva — 45 minutos de bus</span>
+              </div>
+              <p>El TransMilenio de la 26 estaba lleno y caliente. En lugar de abrir Instagram, puse los audífonos con una playlist instrumental y visualicé la semana siguiente. No de forma catastrófica —como suelo hacerlo—, sino con calma: me vi llegando al Ministerio con tiempo, respondiendo el correo del proveedor sin tensión, estudiando el jueves sin procrastinar. Cuarenta y cinco minutos de bus convertidos en ensayo mental. Llegué a la casa con una sensación diferente. Como si ya hubiera andado algo de esa semana antes de que ocurriera.</p>
+              <span class="diary-note">El TransMilenio como espacio de práctica. No hay que esperar condiciones ideales.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Jueves — Noche</span>
+                <span class="diary-emotion-tag">Aplicación fallida — Honestidad del proceso</span>
+              </div>
+              <p>El jueves intenté visualizar antes de dormir y no funcionó. La mente divagó casi de inmediato: empecé pensando en la finca en Boyacá y terminé pensando en que no he pagado el seguro del semestre, en que mi mamá preguntó por la matrícula, en que tengo tres trabajos y un parcial la próxima semana. La visualización se convirtió en lista de preocupaciones. Lo anoto igual porque es parte del proceso: la mente necesita un estado mínimo de calma para entrar en visualización. Ese día no lo tenía. Igual intentarlo no fue tiempo perdido —al menos identifiqué qué me preocupa—. Conclusión práctica: respiración primero, visualización después.</p>
+              <span class="diary-note">La técnica requiere condiciones. Sin calma previa, la mente hace inventario de problemas.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Construcción continua</span>
+                <span class="diary-emotion-tag">Mi lugar seguro — Finca en Boyacá</span>
+              </div>
+              <p>Cuando tenía ocho años, mi familia pasaba las vacaciones de diciembre en una finca cerca de Ráquira, Boyacá. Había un corredor de madera desde el que se veía la montaña al frente —verde oscuro, con neblina bajando en la tarde—. El olor era a tierra mojada y leña. El sonido era el de las gallinas madrugando, el viento entre los eucaliptos y, sobre todo, silencio. Mucho silencio. Reconstruí ese lugar como mi espacio seguro. Cuando lo visualizo con detalle —la textura de la madera del corredor, el frío a las 5pm, la taza de chocolate caliente en la mano— algo en el cuerpo baja. No es nostalgia. Es regulación. Es saber que ese lugar sigue siendo mío aunque ya no esté ahí.</p>
+              <span class="diary-note">El lugar seguro no es escapar. Es saber adónde volver cuando el ruido es demasiado.</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="widget-section">
+          <h3 class="block-title">Visualización Guiada &mdash; Tres Espacios</h3>
+          <div class="viz-container">
+
+            <!-- Escena 1: Montaña -->
+            <div class="viz-scene active" id="viz-montana">
+              <div class="viz-art">
+                <svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="mtnSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0d1b2a"/>
+                      <stop offset="100%" stop-color="#1c3454"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="600" height="200" fill="url(#mtnSky)"/>
+                  <g fill="white" opacity="0.75">
+                    <circle cx="55"  cy="22" r="1.3"/><circle cx="130" cy="14" r="0.9"/>
+                    <circle cx="210" cy="32" r="1.5"/><circle cx="300" cy="18" r="1.0"/>
+                    <circle cx="390" cy="28" r="1.2"/><circle cx="470" cy="12" r="0.8"/>
+                    <circle cx="540" cy="42" r="1.1"/><circle cx="80"  cy="52" r="0.7"/>
+                    <circle cx="360" cy="48" r="0.9"/><circle cx="500" cy="36" r="1.0"/>
+                  </g>
+                  <circle cx="492" cy="52" r="26" fill="#d4b86a" opacity="0.88"/>
+                  <circle cx="507" cy="46" r="22" fill="#1c3454"/>
+                  <polygon points="0,200 170,72 360,200"   fill="#1e3d5a"/>
+                  <polygon points="200,200 420,50 630,200" fill="#1a3552"/>
+                  <polygon points="0,200 110,128 260,200"  fill="#112030"/>
+                  <polygon points="280,200 490,95 650,200" fill="#0e1c2e"/>
+                  <rect x="0" y="182" width="600" height="18" fill="#1a3050" opacity="0.55"/>
+                </svg>
+              </div>
+              <div class="viz-body">
+                <p class="viz-scene-label">Escena 1 de 3</p>
+                <h3 class="viz-scene-title">La Montaña en Silencio</h3>
+                <p class="viz-poem">Estás en la cima. El frío limpia el aire. Abajo, la ciudad con todo su ruido queda tan pequeña que casi no existe. La luna es lo suficientemente grande para iluminar el camino de regreso, si alguna vez quisieras regresar. Pero ahora no. Ahora solo estás aquí.</p>
+                <p class="viz-instruction">Cierra los ojos. Siente el frío en la cara. Escucha el silencio entre el viento. Hay millones de estrellas sobre ti y ninguna tiene una reunión mañana. Respira. Estás exactamente donde debes estar.</p>
+              </div>
+            </div>
+
+            <!-- Escena 2: Río -->
+            <div class="viz-scene" id="viz-rio">
+              <div class="viz-art">
+                <svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="rivSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1a2e20"/>
+                      <stop offset="100%" stop-color="#0d2218"/>
+                    </linearGradient>
+                    <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1a4060"/>
+                      <stop offset="100%" stop-color="#0f2a40"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="600" height="200" fill="url(#rivSky)"/>
+                  <rect x="0"   y="50" width="170" height="150" fill="#0f3a1a"/>
+                  <ellipse cx="50"  cy="55" rx="38" ry="25" fill="#155228"/>
+                  <ellipse cx="110" cy="44" rx="42" ry="28" fill="#1a6030"/>
+                  <ellipse cx="155" cy="60" rx="30" ry="20" fill="#124520"/>
+                  <rect x="420" y="40" width="180" height="160" fill="#0f3a1a"/>
+                  <ellipse cx="450" cy="44" rx="36" ry="24" fill="#1a6030"/>
+                  <ellipse cx="510" cy="36" rx="44" ry="28" fill="#155228"/>
+                  <ellipse cx="565" cy="52" rx="32" ry="22" fill="#124520"/>
+                  <path d="M170,200 C180,155 165,125 185,95 C205,65 225,85 240,55 C255,25 265,45 270,200Z" fill="url(#waterG)"/>
+                  <path d="M270,200 C278,155 288,125 308,95 C328,65 340,85 360,55 C380,25 392,50 410,200Z" fill="url(#waterG)" opacity="0.9"/>
+                  <path d="M195,155 Q220,149 248,158" stroke="rgba(120,200,255,0.35)" stroke-width="2" fill="none"/>
+                  <path d="M300,120 Q328,114 355,122" stroke="rgba(120,200,255,0.28)" stroke-width="1.5" fill="none"/>
+                  <path d="M335,170 Q362,164 390,172" stroke="rgba(120,200,255,0.30)" stroke-width="2" fill="none"/>
+                </svg>
+              </div>
+              <div class="viz-body">
+                <p class="viz-scene-label">Escena 2 de 3</p>
+                <h3 class="viz-scene-title">El Río Que No Espera</h3>
+                <p class="viz-poem">El agua no sabe de parciales ni de correos. Solo sabe seguir. Encuentras una piedra grande en la orilla y te sientas. El sonido del río no es ruido —es el único sonido que no pide nada. Los árboles de los dos lados forman un techo verde que filtra la luz en puntos.</p>
+                <p class="viz-instruction">Imagina que pones todas tus preocupaciones en una hoja seca. La dejas caer al río. Mírala mientras la corriente se la lleva, despacio, doblando en la curva, hasta desaparecer. Respira. Lo que importa ahora es el sonido del agua.</p>
+              </div>
+            </div>
+
+            <!-- Escena 3: Finca Boyacá -->
+            <div class="viz-scene" id="viz-finca">
+              <div class="viz-art">
+                <svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="fincaSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2a1a0e"/>
+                      <stop offset="100%" stop-color="#3d2810"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="600" height="200" fill="url(#fincaSky)"/>
+                  <polygon points="0,200 120,90 280,200" fill="#1a2e14" opacity="0.9"/>
+                  <polygon points="180,200 380,60 580,200" fill="#162910" opacity="0.85"/>
+                  <polygon points="400,200 540,100 680,200" fill="#1e3418" opacity="0.9"/>
+                  <rect x="80"  y="110" width="160" height="90" fill="#2a1a08"/>
+                  <polygon points="70,112 248,112 248,85 159,68" fill="#3d2610"/>
+                  <rect x="90"  y="118" width="40"  height="30" rx="2" fill="#0a0a0a"/>
+                  <rect x="185" y="118" width="40"  height="30" rx="2" fill="#0a0a0a"/>
+                  <rect x="138" y="115" width="25"  height="85" fill="#1e1008"/>
+                  <rect x="92"  y="120" width="36"  height="26" rx="1" fill="#c4902a" opacity="0.55"/>
+                  <rect x="187" y="120" width="36"  height="26" rx="1" fill="#c4902a" opacity="0.55"/>
+                  <rect x="245" y="120" width="120" height="80" fill="#221408"/>
+                  <rect x="242" y="118" width="126" height="6"  fill="#3d2412"/>
+                  <line x1="248" y1="118" x2="248" y2="200" stroke="#3d2412" stroke-width="3"/>
+                  <line x1="365" y1="118" x2="365" y2="200" stroke="#3d2412" stroke-width="3"/>
+                  <rect x="258" y="130" width="95"  height="70" fill="rgba(196,144,42,0.12)"/>
+                  <g opacity="0.7">
+                    <circle cx="254" cy="108" r="6" fill="#4a3010" opacity="0.8"/>
+                    <circle cx="268" cy="100" r="7" fill="#3d2a10"/>
+                    <circle cx="282" cy="96"  r="8" fill="#4a3818"/>
+                    <circle cx="340" cy="102" r="6" fill="#3d2a10"/>
+                    <circle cx="355" cy="95"  r="7" fill="#4a3010"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="viz-body">
+                <p class="viz-scene-label">Escena 3 de 3</p>
+                <h3 class="viz-scene-title">La Finca de Ráquira &mdash; Mi Lugar</h3>
+                <p class="viz-poem">El corredor de madera huele a lluvia antigua. La montaña al frente está envuelta en neblina —no la neblina de Bogotá que ensucia, sino la neblina de Boyacá que limpia—. Adentro, alguien está preparando chocolate. En el patio, las gallinas. Afuera, el viento en los eucaliptos. Y silencio. El tipo de silencio que no existe en la ciudad.</p>
+                <p class="viz-instruction">Siéntate en ese corredor. Envuelve la taza con las dos manos. Siente el calor. La semana que viene existe, pero está muy lejos. Por ahora solo existe este frío bueno, este olor a tierra, esta taza. Quédate aquí el tiempo que necesites.</p>
+              </div>
+            </div>
+
+            <div class="viz-controls">
+              <button class="viz-nav-btn" id="viz-prev">&#8592;</button>
+              <div class="viz-dots">
+                <span class="viz-dot active" data-idx="0"></span>
+                <span class="viz-dot" data-idx="1"></span>
+                <span class="viz-dot" data-idx="2"></span>
+              </div>
+              <button class="viz-nav-btn" id="viz-next">&#8594;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="learn-section">
+          <h3 class="block-title">Aprendizaje Consolidado</h3>
+          <p>Esta sesión me enseñó que el futuro puede prepararse mentalmente. No en el sentido de predecirlo, sino de ensayarlo. Antes de la reunión del Ministerio y del parcial de Estadística, haberlos visualizado cambió mi estado de entrada. No porque eliminara la incertidumbre, sino porque redujo la novedad: ya había estado en ese lugar mental antes. El sistema nervioso no distingue perfectamente entre lo imaginado y lo real, y eso —que siempre sonó a metáfora— lo empiezo a experimentar como algo concreto y medible en la calidad de mi desempeño.</p>
+          <p>El episodio del jueves, donde la visualización salió mal, fue tan valioso como los que salieron bien. Me enseñó que la técnica requiere condiciones: un estado mínimo de calma, un cuerpo que no esté en alerta máxima. No es una llave universal. Es una herramienta que requiere preparación. La secuencia correcta parece ser: respiración de la Sesión 1 primero, visualización después. Dos técnicas que se complementan y que juntas son más que la suma de sus partes.</p>
+        </div>
+
+      </article>
+
+
+      <!-- ════════════════════════════════════
+           SESION_5
+      ════════════════════════════════════ -->
+      <article class="session-card" id="sesion-5">
+        <div class="section-header">
+          <div class="session-number">05</div>
+          <div class="section-header-text">
+            <span class="session-tag">Sesión 5</span>
+            <h2 class="session-title">Escribir Para No Explotar</h2>
+            <p class="session-meta">Semana 5 &middot; Escritura Terapéutica &middot; Pennebaker &middot; Journaling Reflexivo</p>
+          </div>
+        </div>
+
+        <!-- SESION_5 -->
+
+        <div class="session-epigraph">
+          <blockquote>
+            "Escribir es la forma más profunda de leer la vida."
+            <cite>— Francisco Umbral</cite>
+          </blockquote>
+        </div>
+
+        <div class="theory-section">
+          <h3 class="block-title">Resumen Teórico</h3>
+          <p>En 1986, el psicólogo <strong style="color:var(--gold)">James Pennebaker</strong> publicó un estudio que cambió la forma en que la psicología comprende la escritura. Pennebaker y su colega Sandra Beall encontraron que personas que escribían durante 15 a 20 minutos diarios sobre sus experiencias emocionales más difíciles mostraban mejoras significativas en marcadores de salud física —frecuencia de visitas médicas, función inmune, presión arterial— así como en bienestar psicológico a mediano plazo. El mecanismo involucra la reducción del trabajo cognitivo necesario para suprimir pensamientos intrusivos: cuando los pensamientos se escriben, el cerebro deja de retenerlos activamente en memoria de trabajo, liberando recursos cognitivos para el procesamiento racional y la regulación emocional.</p>
+          <p>Existe una diferencia técnica importante entre el <strong style="color:var(--gold)">journaling cotidiano</strong> y la escritura terapéutica estructurada. El journaling tradicional puede ser un registro de eventos —lo que pasó, quién dijo qué— sin implicar necesariamente procesamiento emocional profundo. La escritura terapéutica, en cambio, requiere conectar los eventos con las emociones que generaron, explorar patrones y buscar significado. No se trata de catarsis por sí sola —escribir sobre el dolor sin elaborarlo puede incluso amplificarlo—, sino de narrar la experiencia de una forma que construya comprensión. La pregunta guía no es "¿qué pasó?" sino "¿qué significa para mí lo que pasó?"</p>
+          <p>El <strong style="color:var(--gold)">brain dump o volcado mental</strong> es una técnica distinta: consiste en sacar del sistema todo lo que ocupa espacio mental sin orden ni filtro, con el objetivo de descomprimir la memoria de trabajo. Es útil para reducir la ansiedad anticipatoria y clarificar prioridades, pero no es escritura reflexiva. La escritura reflexiva profunda implica regresar al material extraído y preguntarse qué revelan esos pensamientos sobre creencias, miedos o necesidades subyacentes. Las dos técnicas son complementarias: el volcado limpia el espacio; la reflexión lo usa.</p>
+          <p>La escritura de <strong style="color:var(--gold)">cartas no enviadas</strong> es una de las técnicas más poderosas del repertorio terapéutico. Permite decir todo lo que no se puede o no se debe decir en el intercambio real: sin las restricciones del protocolo social, la jerarquía laboral, el miedo al conflicto o la anticipación de la respuesta del otro. El acto de escribir una carta sin intención de enviarla activa el procesamiento emocional completo —porque el escritor puede ser completamente honesto— sin las consecuencias relacionales de la comunicación directa. Al terminar, muchos reportan una sensación de ligereza que no proviene de haber resuelto el conflicto, sino de haberlo nombrado plenamente.</p>
+          <p>El concepto de <strong style="color:var(--gold)">post-traumatic growth</strong> (PTG), desarrollado por Tedeschi y Calhoun en los años 90, describe el crecimiento psicológico que emerge del proceso de luchar con experiencias altamente desafiantes. Un mecanismo central del PTG es la construcción de una narrativa coherente sobre la experiencia difícil: pasar de "esto me sucedió" a "esto me sucedió y aquí está lo que aprendí". La escritura terapéutica es, en este sentido, un laboratorio de narrativa personal: un espacio donde el escritor puede reencuadrar eventos, identificar aprendizajes y construir una historia de sí mismo que incluya la adversidad sin ser definido por ella. No se aplica solo a traumas mayores; el estrés cotidiano acumulado —trabajo, universidad, transporte, dinero— también se beneficia del mismo proceso.</p>
+        </div>
+
+        <div class="diary-section">
+          <h3 class="block-title">Diario de Aplicación</h3>
+          <div class="diary-list">
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Primer intento</span>
+                <span class="diary-emotion-tag">Extrañeza · Primer contacto</span>
+              </div>
+              <p>Nunca había hecho esto de forma deliberada. Me senté con el cuaderno en blanco y estuve dos minutos mirándolo. ¿Para quién escribo esto? ¿Qué se supone que tengo que decir? Empecé por lo más fácil: anoté la semana. Lunes: reunión cancelada, trabajo de Gerencia, TransMilenio. Martes: parcial. Miércoles: proveedor. Jueves: clase. Viernes: insomnio. Al verlo escrito me di cuenta de algo que no había sentido mientras lo vivía: estoy más cansado de lo que creía. No el tipo de cansancio que se resuelve durmiendo. Es un cansancio de cargar muchas cosas al mismo tiempo —trabajo + universidad + transporte + tener que seguir funcionando con todo eso encima—. Ver eso escrito fue incómodo. También fue necesario.</p>
+              <span class="diary-note">La escritura revela lo que el ruido cotidiano tapa.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Carta al jefe</span>
+                <span class="diary-emotion-tag">Alivio · No enviada · Necesaria</span>
+              </div>
+              <p>Escribí una carta completa. No voy a transcribir el contenido aquí —es mío—, pero fue honesto: todo lo que no le digo en las reuniones. El sistema de prioridades que parece diseñado para saturar a quien más trabaja. La presión de representar bien al área sin que eso se traduzca en ningún reconocimiento concreto. La sensación de que mi tiempo fuera del horario laboral no le pertenece del todo a nadie —ni al Ministerio, ni a la universidad, ni a mí—. Escribí durante 25 minutos sin parar. Al terminar, doblé la hoja y la guardé. No es para mandarla. Es para que yo sepa que lo pienso. Y para que ese peso no viva solo en el cuerpo.</p>
+              <span class="diary-note">25 minutos de carta. No la envié. Me dejó más liviano igual.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Martes — 11pm</span>
+                <span class="diary-emotion-tag">Volcado mental · 14 ítems</span>
+              </div>
+              <p>Era tarde y no podía dormir porque tenía la cabeza llena. Hice el brain dump: papel, bolígrafo, todo sin orden. Lo que salió: el trabajo de Gerencia que entrego en tres días, la cuota del teléfono que vence el viernes, la respuesta que le debo a un compañero del grupo, el parcial de Derecho del jueves, la conversación con mi mamá que quedó a medias, que no he hecho ejercicio en dos semanas, que no sé si voy a poder con todo esto. Catorce ítems en total. Verlos escritos hizo algo extraño: dejaron de ser una nube amorfa y se convirtieron en una lista. Y una lista es manejable. Una nube no. El monstruo se encoge cuando tiene nombre y dirección en el papel.</p>
+              <span class="diary-note">14 ítems. Escritos: una lista. En la cabeza: un monstruo. La diferencia es real.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Después del conflicto</span>
+                <span class="diary-emotion-tag">Autorreconocimiento · Incomodidad productiva</span>
+              </div>
+              <p>Hubo un roce feo con Sebastián en el grupo de Gestión Humana. Él quería organizar la presentación de una manera; yo de otra. Terminamos mal los dos. Esa noche escribí sobre lo que pasó, tratando de ser honesto. En algún punto del proceso me di cuenta de que yo también tuve parte: cuando defendí mi posición, lo hice de una forma que no dejaba espacio para que él tuviera razón en nada. No porque mi propuesta fuera mala —creo que era mejor—, sino porque la manera de defenderla era de todo o nada. Lo vi escrito. No lo habría visto solo pensando. El pensamiento puede circular en loop sin resolverse; la escritura me obliga a llegar a algún lado. Ese lugar a veces es incómodo. Esta vez fue útil.</p>
+              <span class="diary-note">Vi mi parte en el conflicto. Solo fue posible al escribirlo.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">La entrada que no quería escribir</span>
+                <span class="diary-emotion-tag">Resistencia · Apertura inesperada</span>
+              </div>
+              <p>Empecé con "no tengo nada que decir hoy". Lo escribí literalmente. Después escribí: "Nada. Vacío. No sé por qué estoy aquí con este cuaderno". Y seguí. Escribí sobre el vacío. Sobre los días en que todo funciona bien técnicamente y sin embargo algo está apagado. Sobre la diferencia entre estar ocupado y estar vivo. Sobre si estoy estudiando Administración porque quiero o porque parecía lo correcto en el momento. Sobre si el trabajo en el Ministerio es un puente o un lugar al que me acostumbré demasiado rápido. Dos páginas completas. Empecé con "no tengo nada que decir" y terminé con más preguntas de las que tenía. Eso no es un problema. Eso es el proceso.</p>
+              <span class="diary-note">La resistencia a escribir es a menudo la señal de que hay algo que ver.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Cierre de semana — Domingo</span>
+                <span class="diary-emotion-tag">Ritual de cierre · Lo que salió / lo que no</span>
+              </div>
+              <p>Cada domingo, al final, escribo tres secciones: <em>Lo que salió bien. Lo que no salió bien. Lo que haré diferente.</em> Esta semana — Salió bien: mantuve la práctica de respiración todos los días antes de la clase virtual, terminé el trabajo de Gerencia a tiempo, la carta al jefe me dejó más liviano. No salió bien: no dormí suficiente el miércoles, tuve el roce con Sebastián, no empecé a estudiar Derecho con anticipación. Lo que haré diferente: empezar Derecho el lunes, no el miércoles. Escribir 10 minutos antes de dormir, no cuando ya no puedo más. Esta sección de cierre se convirtió en lo más valioso de la práctica. No porque resuelva todo, sino porque <em>cierra</em>. Y cerrar también es una habilidad.</p>
+              <span class="diary-note">El ritual del domingo: Lo que salió / Lo que no / Lo que haré diferente. Cierra la semana.</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="widget-section">
+          <h3 class="block-title">Diario del Momento &mdash; Escritura Libre</h3>
+          <div class="journal-widget">
+
+            <div class="journal-top-bar">
+              <span class="journal-widget-title">Espacio de Escritura Libre</span>
+              <span class="journal-ts" id="journal-ts"></span>
+            </div>
+
+            <div class="journal-write-area">
+              <textarea
+                class="journal-textarea"
+                id="journal-text"
+                placeholder="Empieza a escribir. No tiene que tener sentido. No tiene que ser bonito. Solo tiene que ser tuyo…"
+              ></textarea>
+              <div class="journal-bar">
+                <span class="journal-wc" id="journal-wc">0 palabras</span>
+                <button class="journal-save-btn" id="journal-save">Guardar entrada</button>
+              </div>
+            </div>
+
+            <div class="journal-entries-zone">
+              <p class="journal-entries-label">Entradas guardadas</p>
+              <div class="journal-list" id="journal-list"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="journal-flash" id="journal-flash">&#10003; Entrada guardada</div>
+
+        <div class="learn-section">
+          <h3 class="block-title">Aprendizaje Consolidado</h3>
+          <p>La escritura cambió algo que no esperaba: me hizo más honesto conmigo mismo. No en el sentido moral, sino perceptivo. Antes, el autoconocimiento era un concepto; ahora es un hábito con cuaderno y bolígrafo. Cuando escribo, no puedo mentirme tan fácilmente como cuando solo pienso. La carta al jefe, la entrada sobre el conflicto con Sebastián, la reflexión del domingo —en todas esas encontré cosas que no habría visto dando vueltas en la cabeza. El pensamiento puede circular en loop indefinidamente; la escritura obliga a llegar a algún lado, aunque ese lado sea incómodo.</p>
+          <p>Lo más sorprendente fue la entrada que "no tenía nada que decir". Esa fue, paradójicamente, una de las más ricas. Me enseñó algo sobre la resistencia: cuando no quiero escribir, suele ser porque hay algo que no quiero ver. La escritura no me lo impone, pero sí me da el espacio para llegar ahí en mis propios términos. No es terapia, no es un diario de gratitud obligatorio, no es rendición de cuentas ante nadie. Es un espacio propio en un día que casi no tiene espacios propios. Eso, en sí mismo, ya vale el hábito.</p>
+          <p>Al final de la semana 5, escribir se convirtió en un ritual nocturno de 10 minutos. No siempre son 10 minutos —a veces son tres, a veces son veinte—, pero el momento existe: audífonos, cuaderno, bolígrafo, antes de dormir. Pennebaker encontró que incluso cuatro días consecutivos de escritura expresiva generan cambios medibles en el bienestar. No sé si eso es exactamente lo que siento, pero sí sé que duermo mejor las noches que escribo, y que la semana en que no lo hice fue la semana que peor manejé las cosas. Eso es evidencia suficiente para sostener el hábito.</p>
+        </div>
+
+      </article>
+
+
+      <!-- ════════════════════════════════════
+           SESION_6
+      ════════════════════════════════════ -->
+      <article class="session-card" id="sesion-6">
+        <div class="section-header">
+          <div class="session-number">06</div>
+          <div class="section-header-text">
+            <span class="session-tag">Sesión 6</span>
+            <h2 class="session-title">El Tiempo Que Se Va Sin Permiso</h2>
+            <p class="session-meta">Semana 6 &middot; Matriz de Eisenhower &middot; Procrastinación &middot; Time Blocking</p>
+          </div>
+        </div>
+
+        <!-- SESION_6 -->
+
+        <div class="session-epigraph">
+          <blockquote>
+            "No es que tengamos poco tiempo, es que perdemos mucho."
+            <cite>— Séneca</cite>
+          </blockquote>
+        </div>
+
+        <div class="theory-section">
+          <h3 class="block-title">Resumen Teórico</h3>
+          <p>La <strong style="color:var(--gold)">Matriz de Eisenhower</strong>, atribuida al presidente Dwight D. Eisenhower y popularizada por Stephen Covey en <em>Los 7 Hábitos de la Gente Altamente Efectiva</em>, organiza las tareas en dos dimensiones: urgencia (requiere atención inmediata) e importancia (contribuye a objetivos de largo plazo). Los cuatro cuadrantes proponen respuestas diferenciadas: el Cuadrante I (urgente + importante) requiere acción inmediata; el II (no urgente + importante) debe planificarse deliberadamente —aquí viven la salud, el aprendizaje, la planificación—; el III (urgente + no importante) idealmente se delega; y el IV (no urgente + no importante) debe eliminarse. El insight central es que la mayoría de las personas opera reactivamente en I y III, descuidando el II que es donde ocurre el crecimiento real.</p>
+          <p>Las <strong style="color:var(--gold)">listas de tareas</strong> no son solo una herramienta de productividad: son un sistema de externalización cognitiva. Según David Allen en <em>Getting Things Done</em> (2001), el cerebro humano no está diseñado para almacenar tareas pendientes de forma eficiente. Cada tarea no registrada consume espacio mental activo —un ciclo abierto que genera ansiedad de bajo nivel constante—. Cuando esas tareas se registran en un sistema externo confiable, el cerebro puede soltar la responsabilidad de recordarlas, liberando recursos cognitivos para la concentración. No se trata de escribir todo lo que hay que hacer; se trata de confiar en el sistema para liberar la mente.</p>
+          <p>Las <strong style="color:var(--gold)">tareas repetitivas</strong> —responder correo, actualizar indicadores, preparar informes mensuales, estudiar para cada parcial— consumen tiempo y energía de toma de decisiones cada vez que se abordan desde cero. La solución no es trabajar más duro, sino diseñar sistemas: plantillas reutilizables, rutinas establecidas, protocolos predefinidos. La <em>fatiga de decisión</em> es real: cada pequeña decisión sobre cómo abordar una tarea consume recursos cognitivos que deberían reservarse para el trabajo sustantivo. Automatizar lo predecible libera energía para lo impredecible.</p>
+          <p>La <strong style="color:var(--gold)">procrastinación</strong> no es pereza. Según la perspectiva contemporánea de la psicología, incluida la APA, es una estrategia de regulación emocional: posponer una tarea porque ejecutarla genera una emoción negativa. Se identifican tres tipos principales: por <em>ansiedad</em> (evitar tareas que generan incertidumbre o miedo al fracaso), por <em>perfeccionismo</em> (no empezar porque el resultado imaginado nunca es suficientemente bueno), y por <em>aburrimiento</em> (evitar tareas repetitivas o poco estimulantes). Entender cuál opera en cada caso es el primer paso: la solución a la ansiedad no es la misma que la solución al perfeccionismo.</p>
+          <p>Existe una diferencia importante entre la <strong style="color:var(--gold)">dilación razonable</strong> y la eternización. La dilación es aplazar de forma deliberada y temporal —porque hay algo más urgente, porque el momento no es adecuado—. La <strong style="color:var(--gold)">eternización</strong> es un loop indefinido donde la tarea se pospone siempre sin acción real, acumulando culpa y ansiedad a cada ciclo. La eternización suele enmascararse con actividad aparente: investigar más, perfeccionar el plan, reorganizar la lista. El indicador clave es la relación entre el tiempo dedicado a "preparar" la tarea y el tiempo de ejecutarla. Si la preparación supera sistemáticamente a la ejecución, se está en eternización.</p>
+          <p>En el contexto específico de quien trabaja en un entorno institucional y estudia simultáneamente, los <strong style="color:var(--gold)">ladrones del tiempo</strong> toman formas particulares. Las reuniones sin agenda consumen tiempo e invisibilizan su costo. Los grupos de WhatsApp generan un estado de alerta constante que fragmenta la concentración —el mayor daño no es el tiempo de leer, sino el tiempo de recuperar el foco después—. Las redes sociales se consumen en micro-intervalos que suman horas sin que el usuario los perciba como tiempo continuo. El commute bogotano —2 a 3 horas diarias— rara vez se aprovecha como tiempo de valor. La tarea clave no es eliminar todos los ladrones, sino elegir conscientemente cuáles vale la pena recuperar.</p>
+        </div>
+
+        <div class="diary-section">
+          <h3 class="block-title">Diario de Aplicación</h3>
+          <div class="diary-list">
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Martes</span>
+                <span class="diary-emotion-tag">Primera matriz real — Revelación incómoda</span>
+              </div>
+              <p>El martes hice mi primera Matriz de Eisenhower con material real. No con ejemplos de libro —con mi semana del Ministerio y el Externado. Tomé todo lo que tenía pendiente y lo ubiqué en los cuatro cuadrantes. Lo que apareció fue revelador y un poco incómodo: el 60% de lo que yo estaba tratando como "urgente e importante" —respondiendo primero, perdiendo el sueño— era en realidad urgente pero no importante. Reuniones que podría haber delegado, correos que podían esperar hasta el día siguiente, llamadas que no requerían mi presencia personal. El Cuadrante II —donde vive estudiar con anticipación, hacer ejercicio, leer— estaba casi vacío. Eso no es mala suerte. Es el resultado predecible de no tener sistema.</p>
+              <span class="diary-note">60% de mi "urgente+importante" era urgente pero no importante. El Q2 estaba vacío.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Miércoles — Análisis</span>
+                <span class="diary-emotion-tag">PROCRASTINACIÓN — Perfeccionismo como trampa</span>
+              </div>
+              <p>Fui honesto con esto. El trabajo de Gerencia Estratégica lo dejé para el último momento. No porque no tuviera tiempo —sí tenía—. Sino porque le tenía miedo a que quedara mal. El perfeccionismo como parálisis: si no empiezo, no puedo fracasar. Lo identifiqué gracias a la matriz: el trabajo llevaba tres días en Q1 (urgente + importante) pero antes de eso había vivido en Q2 por dos semanas, donde debería haberlo trabajado, y yo lo ignoré sistemáticamente. La procrastinación no fue sobre el tiempo disponible. Fue sobre la ansiedad al resultado. Eso cambia completamente el diagnóstico: "no tengo tiempo" se resuelve con organización; "tengo miedo a que quede mal" se resuelve con consciencia del perfeccionismo y con arrancar aunque sea imperfecto.</p>
+              <span class="diary-note">Diagnóstico correcto: no era falta de tiempo. Era miedo al resultado. Soluciones distintas.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Jueves — Auditoría</span>
+                <span class="diary-emotion-tag">Ladrones identificados — Cronometrado</span>
+              </div>
+              <p>Esta semana audité honestamente mis ladrones. WhatsApp del grupo del Ministerio: revisé el chat en promedio 14 veces durante la jornada laboral. Cada revisión interrumpe entre 3 y 7 minutos de concentración —no el tiempo de leer el mensaje, sino el tiempo de recuperar el hilo de lo que estaba haciendo—. En total: aproximadamente 40 minutos de foco perdido diariamente. TikTok: abrí la app "para ver un video rápido" y cerré 45 minutos después. Lo comprobé con el cronómetro. Reuniones sin agenda: de 4 reuniones en la semana, 2 terminaron sin ningún acuerdo concreto. El commute: 2.5 horas diarias que usé en scroll. Suma: aproximadamente 4 horas diarias de ladrones activos. Escrito así, es escandaloso.</p>
+              <span class="diary-note">~4 horas diarias en ladrones. Escrito es escandaloso. Sin escribirlo es invisible.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Semana con bloques</span>
+                <span class="diary-emotion-tag">Time Blocking — 70% de efectividad</span>
+              </div>
+              <p>Probé time blocking durante la semana. Bloques asignados: lunes y miércoles en la noche para universidad (7pm–11pm), martes y jueves para compromisos del Ministerio que requieran concentración fuera de horario, viernes para cierre de semana + reflexión escrita. Resultó al 70%. El lunes funcionó perfectamente: estudié 3 horas, avancé en dos trabajos, sin interrupciones. El miércoles no funcionó: una crisis en el Ministerio generó llamadas hasta las 9pm y cuando colgué ya no tenía energía para estudiar. Lo que aprendí: los bloques son más resilientes de lo que creía. Cuando uno cae, los demás siguen en pie. Sin el sistema, una crisis habría desorganizado toda la semana. Con él, fue un bloque perdido de cuatro.</p>
+              <span class="diary-note">70% no es fracaso. Es el sistema absorbiendo el caos que antes absorbía yo solo.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Semana del 5 de mayo</span>
+                <span class="diary-emotion-tag">TODO FALLÓ — Lo que salvó la lista</span>
+              </div>
+              <p>El Ministerio tuvo un evento cultural de emergencia y yo era el enlace logístico. Martes, miércoles y jueves los consumió por completo. El plan de la semana quedó en cenizas. Lo que salvé fue la lista: sabía exactamente qué había que recuperar, en qué orden, y qué podía dejar para la semana siguiente. Sin la lista, la crisis habría generado olvidos que habrían creado nuevas crisis. Con la lista, fue manejable: caótico, agotador, pero manejable. El sistema no sirve para evitar los caos —eso es imposible—. Sirve para sobrevivirlos con menos daño. Y para que después del caos haya un lugar claro donde retomar, no un terreno arrasado que hay que mapear de cero.</p>
+              <span class="diary-note">El sistema no evitó el caos. Lo hizo sobrevivible. Esa es su función real.</span>
+            </div>
+
+            <div class="diary-entry">
+              <div class="diary-entry-header">
+                <span class="diary-day">Análisis honesto</span>
+                <span class="diary-emotion-tag">ETERNIZACIÓN — Estadística desde hace 3 semanas</span>
+              </div>
+              <p>La tarea de análisis de regresión de Estadística II lleva tres semanas "casi terminada". En este tiempo he "trabajado" en ella varias veces: abrí el archivo el lunes, añadí dos filas el miércoles, busqué tutoriales el jueves, reorganicé la base de datos el viernes. Actividad continua. Avance real: mínimo. Eso es eternización. Y cuando me siento a analizar por qué, encuentro algo que ya reconozco: miedo a que el modelo no sea correcto, a que el profesor lo corrija en público, a que revele que no entendí bien el contenido. Procrastinación por ansiedad + perfeccionismo mezclados. Lo anoto aquí como compromiso escrito: el lunes siguiente dedico 90 minutos sin interrupción y lo entrego, esté donde esté.</p>
+              <span class="diary-note">Compromiso escrito: lunes 90 min bloqueados. Lo que salga, sale. La entrego.</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Widget: Matriz de Eisenhower interactiva -->
+        <div class="widget-section">
+          <h3 class="block-title">Matriz de Eisenhower &mdash; Mis Tareas</h3>
+          <div class="eis-outer">
+
+            <!-- Column labels -->
+            <div class="eis-top-row">
+              <div class="eis-cl eis-cl-u">&#9889; Urgente</div>
+              <div class="eis-cl eis-cl-n">&#9711; No Urgente</div>
+            </div>
+
+            <!-- Row 1: Importante -->
+            <div class="eis-qrow">
+              <div class="eis-rl eis-rl-i">&#9733; Importante</div>
+              <div class="eis-pair">
+
+                <div class="quadrant q1">
+                  <div class="q-hdr">
+                    <div>
+                      <div class="q-action">Hacer ahora</div>
+                      <div class="q-sub">I &middot; Urgente + Importante</div>
+                    </div>
+                    <span class="q-cnt" id="q1-count">2</span>
+                  </div>
+                  <div class="q-items" id="q1-items"></div>
+                  <div class="q-add-row">
+                    <input class="q-inp" id="q1-input" placeholder="Agregar tarea...">
+                    <button class="q-addbtn" id="q1-add">+</button>
+                  </div>
+                </div>
+
+                <div class="quadrant q2">
+                  <div class="q-hdr">
+                    <div>
+                      <div class="q-action">Planificar</div>
+                      <div class="q-sub">II &middot; No urgente + Importante</div>
+                    </div>
+                    <span class="q-cnt" id="q2-count">3</span>
+                  </div>
+                  <div class="q-items" id="q2-items"></div>
+                  <div class="q-add-row">
+                    <input class="q-inp" id="q2-input" placeholder="Agregar tarea...">
+                    <button class="q-addbtn" id="q2-add">+</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Row 2: No Importante -->
+            <div class="eis-qrow">
+              <div class="eis-rl eis-rl-n">&#9675; No Importante</div>
+              <div class="eis-pair">
+
+                <div class="quadrant q3">
+                  <div class="q-hdr">
+                    <div>
+                      <div class="q-action">Delegar</div>
+                      <div class="q-sub">III &middot; Urgente + No importante</div>
+                    </div>
+                    <span class="q-cnt" id="q3-count">2</span>
+                  </div>
+                  <div class="q-items" id="q3-items"></div>
+                  <div class="q-add-row">
+                    <input class="q-inp" id="q3-input" placeholder="Agregar tarea...">
+                    <button class="q-addbtn" id="q3-add">+</button>
+                  </div>
+                </div>
+
+                <div class="quadrant q4">
+                  <div class="q-hdr">
+                    <div>
+                      <div class="q-action">Eliminar</div>
+                      <div class="q-sub">IV &middot; No urgente + No importante</div>
+                    </div>
+                    <span class="q-cnt" id="q4-count">2</span>
+                  </div>
+                  <div class="q-items" id="q4-items"></div>
+                  <div class="q-add-row">
+                    <input class="q-inp" id="q4-input" placeholder="Agregar tarea...">
+                    <button class="q-addbtn" id="q4-add">+</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ladrones del tiempo -->
+        <div class="widget-section">
+          <h3 class="block-title">Mis Ladrones de Tiempo Identificados</h3>
+          <div class="thieves-grid">
+
+            <div class="thief-card">
+              <span class="thief-ico">&#128241;</span>
+              <div class="thief-body">
+                <span class="thief-name">WhatsApp del trabajo</span>
+                <span class="thief-desc">14 revisiones diarias. ~40 min de foco perdido por fragmentación</span>
+              </div>
+            </div>
+
+            <div class="thief-card">
+              <span class="thief-ico">&#128197;</span>
+              <div class="thief-body">
+                <span class="thief-name">Reuniones sin agenda</span>
+                <span class="thief-desc">2 de 4 reuniones semanales sin acuerdo concreto al final</span>
+              </div>
+            </div>
+
+            <div class="thief-card">
+              <span class="thief-ico">&#128247;</span>
+              <div class="thief-body">
+                <span class="thief-name">TikTok "de 5 minutos"</span>
+                <span class="thief-desc">45 minutos reales. Cronometrado. No es estimación</span>
+              </div>
+            </div>
+
+            <div class="thief-card">
+              <span class="thief-ico">&#8987;</span>
+              <div class="thief-body">
+                <span class="thief-name">El "ya casi termino"</span>
+                <span class="thief-desc">Tareas "casi listas" que duran semanas. Eternización disfrazada</span>
+              </div>
+            </div>
+
+            <div class="thief-card">
+              <span class="thief-ico">&#128140;</span>
+              <div class="thief-body">
+                <span class="thief-name">Correos no urgentes</span>
+                <span class="thief-desc">Respondidos en tiempo real aunque puedan esperar hasta mañana</span>
+              </div>
+            </div>
+
+            <div class="thief-card">
+              <span class="thief-ico">&#128650;</span>
+              <div class="thief-body">
+                <span class="thief-name">Commute sin propósito</span>
+                <span class="thief-desc">2.5 h diarias en scroll. Podrían ser lectura, audio, visualización</span>
+              </div>
+            </div>
+
+            <div class="thief-card">
+              <span class="thief-ico">&#128483;</span>
+              <div class="thief-body">
+                <span class="thief-name">Interrupciones de compañeros</span>
+                <span class="thief-desc">Preguntas que podrían ser un correo. Costosas para el foco profundo</span>
+              </div>
+            </div>
+
+            <div class="thief-card">
+              <span class="thief-ico">&#128276;</span>
+              <div class="thief-body">
+                <span class="thief-name">Notificaciones activas</span>
+                <span class="thief-desc">Badge en el ícono = distracción visual constante aunque no se abra</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tabla semana ideal vs real -->
+        <div class="widget-section">
+          <h3 class="block-title">Semana Tipo: Ideal vs. Real</h3>
+          <div class="week-table-wrap">
+            <table class="week-table">
+              <thead>
+                <tr>
+                  <th>Bloque horario</th>
+                  <th>&#10003; Semana ideal</th>
+                  <th>&#9888; Semana real</th>
+                  <th>Diferencia</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="td-bloque">5:30 &ndash; 7:00</td>
+                  <td class="td-ideal">Levantarme a 6, 30 min ejercicio, desayuno con calma</td>
+                  <td class="td-real">Alarma x3, salí corriendo, sin desayuno</td>
+                  <td class="td-diff">&minus;60 min de inicio productivo</td>
+                </tr>
+                <tr>
+                  <td class="td-bloque">7:00 &ndash; 8:30</td>
+                  <td class="td-ideal">Commute con podcast educativo o lectura</td>
+                  <td class="td-real">Scroll de noticias + TikTok</td>
+                  <td class="td-diff">90 min desaprovechados</td>
+                </tr>
+                <tr>
+                  <td class="td-bloque">8:30 &ndash; 13:00</td>
+                  <td class="td-ideal">Ministerio: bloques de 90 min, notificaciones en silencio</td>
+                  <td class="td-real">Reuniones + WhatsApp + interrupciones continuas</td>
+                  <td class="td-diff">Sin foco profundo en toda la mañana</td>
+                </tr>
+                <tr class="row-ok">
+                  <td class="td-bloque">13:00 &ndash; 14:00</td>
+                  <td class="td-ideal">Pausa real: caminar, almuerzo sin pantalla</td>
+                  <td class="td-real">Almuerzo en el escritorio viendo correo</td>
+                  <td class="td-diff">Sin pausa de recuperación</td>
+                </tr>
+                <tr>
+                  <td class="td-bloque">14:00 &ndash; 18:00</td>
+                  <td class="td-ideal">Ministerio: trabajo de fondo, entregables</td>
+                  <td class="td-real">+2 reuniones imprevistas, llamadas, WhatsApp</td>
+                  <td class="td-diff">&minus;2h de agenda no planificada</td>
+                </tr>
+                <tr>
+                  <td class="td-bloque">18:00 &ndash; 19:30</td>
+                  <td class="td-ideal">Commute: visualización, lectura, música</td>
+                  <td class="td-real">Commute: agotamiento + TikTok</td>
+                  <td class="td-diff">Llegué a casa sin energía para nada</td>
+                </tr>
+                <tr>
+                  <td class="td-bloque">19:30 &ndash; 22:00</td>
+                  <td class="td-ideal">Universidad: 2 bloques de 90 min, sin teléfono</td>
+                  <td class="td-real">TikTok 45 min involuntarios, empecé a las 20:15</td>
+                  <td class="td-diff">&minus;45 min de estudio neto</td>
+                </tr>
+                <tr>
+                  <td class="td-bloque">22:00 &ndash; 23:00</td>
+                  <td class="td-ideal">Escritura 10 min, lectura, dormido a las 23:00</td>
+                  <td class="td-real">Parcial pendiente hasta las 00:30</td>
+                  <td class="td-diff">&minus;90 min de sueño</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="learn-section">
+          <h3 class="block-title">Aprendizaje Consolidado</h3>
+          <p>La lección más directa de esta semana fue la diferencia entre urgencia e importancia. Antes de esta sesión, yo trataba la urgencia como sinónimo de importancia —si algo me presiona ahora, debe ser lo que más importa—. La Matriz de Eisenhower rompió esa ecuación. La mayoría de lo que me genera estrés reactivo vive en el Cuadrante III: urgente pero no importante. Reuniones, mensajes, llamadas. Lo que de verdad importa —estudiar con anticipación, el ejercicio, la planificación— vive en el II, donde nunca llegaba porque siempre estaba apagando incendios. Eso no es mala suerte: es el resultado predecible de no tener sistema.</p>
+          <p>La revelación sobre la procrastinación fue incómoda pero necesaria. Siempre me había dicho "no tengo tiempo". La verdad, al menos en el caso del trabajo de Gerencia, era "tengo miedo a que quede mal". Son diagnósticos completamente distintos y requieren respuestas distintas. El primero se resuelve con organización y bloques de tiempo. El segundo se resuelve con consciencia del perfeccionismo como trampa, con empezar aunque sea imperfecto, con separar el valor personal del resultado de la tarea. Eso es más difícil. También es más honesto y más efectivo a largo plazo.</p>
+          <p>El time blocking funcionó al 70% y eso es suficiente para seguir. No espero que funcione al 100%: vivo en un entorno donde las interrupciones son inevitables. Lo que el sistema me da no es control perfecto, sino una base de regreso. Cuando la semana colapsa —y va a colapsar de nuevo—, la lista y los bloques me dicen dónde retomar. Sin ellos, cada colapso requiere reconstruir todo desde cero. Con ellos, el colapso tiene límites. Eso, al cabo del semestre, hace una diferencia grande.</p>
+        </div>
+
+      </article>
+
+
+      <!-- ════════════════════════════════════
+           SESION_7
+      ════════════════════════════════════ -->
+      <article class="session-card" id="sesion-7">
+        <div class="section-header">
+          <div class="session-number">07</div>
+          <div class="section-header-text">
+            <span class="session-tag">Sesión 7</span>
+            <h2 class="session-title">El Cuerpo También Habla</h2>
+            <p class="session-meta">Semanas 10–12 · Abril 2026 · Psicología Somática y Centros de Energía</p>
+          </div>
+        </div>
+
+        <!-- SESION_7 -->
+        <div class="epigraph">
+          <blockquote>"El cuerpo nunca miente."</blockquote>
+          <cite>— Alexander Lowen, padre del análisis bioenergético</cite>
+        </div>
+
+        <div class="theory-section">
+          <h3 class="block-title">Marco Conceptual</h3>
+          <p>La psicología somática, consolidada por Alexander Lowen en el siglo XX, parte de una premisa que la medicina occidental ignoró durante décadas: el cuerpo y la mente no son entidades separadas. El estrés crónico, la ira no expresada y el miedo sostenido no desaparecen cuando los reprimimos mentalmente; se desplazan, se condensan y se acumulan en zonas corporales específicas. Lo que llamamos "tensión muscular" o "nudo en el estómago" o "presión en el pecho" no son metáforas: son la huella física de estados emocionales que no encontraron salida adecuada.</p>
+          <p>Los sistemas de chakras, originados en la tradición yóguica hindú hace más de 3.000 años, mapean el cuerpo en siete centros de energía a lo largo de la columna vertebral. Aunque el concepto es pre-científico, la psicología contemporánea ha encontrado correlatos funcionales sorprendentes: cada zona chakral corresponde a una red ganglionar del sistema nervioso autónomo y a un eje psicológico identificable. El chakra raíz activa el eje de supervivencia y seguridad; el plexo solar regula la autonomía y el poder personal; el chakra del corazón coincide con el centro de las emociones prosociales.</p>
+          <p>Desde la psiconeuroinmunología, el estrés crónico provoca la liberación sostenida de cortisol y adrenalina, generando inflamación sistémica, supresión inmune y tensión muscular involuntaria. Las tradiciones somáticas, incluida la yóguica, desarrollaron técnicas de pranayama, asanas y meditación focalizada precisamente para revertir estos efectos: activar el nervio vago, reducir el tono simpático y restaurar el equilibrio parasimpático. La evidencia clínica acumulada en los últimos veinte años respalda estas prácticas bajo marcos conceptuales distintos al original.</p>
+          <p>Para la gestión del estrés y la ira, trabajar con el cuerpo tiene una ventaja que el trabajo puramente cognitivo no ofrece: accede al sistema nervioso autónomo de forma directa, sin pasar por el filtro racional que a menudo bloquea o minimiza las emociones. Una técnica tan simple como la respiración abdominal consciente activa el reflejo de relajación del nervio vago en segundos, algo que ningún argumento mental puede lograr en el mismo tiempo. La liberación de tensión en cuello y hombros —zona típica de acumulación del estrés laboral— produce una reducción inmediata de la percepción de amenaza.</p>
+          <p>La integración que propone esta sesión no exige adoptar ningún sistema de creencias. Se trata de usar el mapa de los chakras como herramienta diagnóstica: ¿dónde siento la tensión? ¿Qué función psicológica corresponde a esa zona? ¿Qué técnica concreta puede ayudar a liberar esa carga? El objetivo es práctico: convertir el cuerpo de receptor pasivo del estrés en aliado activo de la regulación emocional.</p>
+        </div>
+
+        <div class="diary-section">
+          <h3 class="block-title">Diario de Campo — Semanas 10 a 12</h3>
+
+          <div class="diary-entry">
+            <div class="diary-date">Lunes 30 de marzo — Sesión presencial</div>
+            <p>Llegué escéptico a esta sesión. Cuando el profesor mencionó "chakras" mi primera reacción interna fue condescendiente: materia de yoga instagrameable, no de administración pública. Pero el encuadre fue diferente al esperado. Nadie habló de energías místicas; la presentación fue en términos de zonas de tensión corporal, sistema nervioso autónomo y correlatos psicológicos. El ejercicio de exploración corporal —cinco minutos identificando silenciosamente dónde sentía tensión— me produjo algo inesperado: la mandíbula. No lo había notado antes. Cargo tensión en la mandíbula apretada durante reuniones difíciles. Revisando la semana hacia atrás: sí, tenía el maxilar tenso desde el martes en la tarde.</p>
+          </div>
+
+          <div class="diary-entry">
+            <div class="diary-date">Miércoles 1 de abril — Reunión con jefatura</div>
+            <p>Reunión de seguimiento de indicadores. La jefa revisó los resultados del primer trimestre. Hubo un comentario sobre demoras en un proceso que yo coordino, formulado frente a cuatro personas del equipo. La ira llegó rápida: calor en el cuello, tensión en los hombros, mandíbula apretándose. Hice algo distinto: en lugar de responder inmediatamente, me concentré tres segundos en el cuello. Solo eso. La consciencia de la sensación física actuó como interruptor, me sacó del modo reactivo automático y me dio un segundo de espacio. Respondí con más precisión y menos carga emocional de lo habitual. No fue magia. Fue una décima de segundo de pausa que lo cambió todo.</p>
+          </div>
+
+          <div class="diary-entry">
+            <div class="diary-date">Sábado 4 de abril — Práctica en casa</div>
+            <p>Primera vez que hago una sesión de meditación corporal de más de diez minutos. Seguí una guía de yoga nidra: exploración sistemática de cada zona del cuerpo desde los pies hasta la coronilla. Llegué al chakra del plexo solar —la zona del estómago— y tuve una reacción que no esperaba: una pequeña ola de ansiedad. El facilitador explicó que esa zona almacena emociones relacionadas con la autonomía y el control. Tiene sentido perfecto: es exactamente lo que más me genera estrés en el trabajo, la sensación de tener responsabilidades sin la autoridad correspondiente. No resolví nada en esa meditación, pero nombré algo que antes no tenía nombre claro.</p>
+          </div>
+
+          <div class="diary-entry">
+            <div class="diary-date">Lunes 6 de abril — Sobre el chakra raíz</div>
+            <p>Leí sobre el chakra muladhara y su correlato psicológico: seguridad material, pertenencia, estabilidad. Tuve que ser honesto: la mayor fuente de mi estrés crónico en los últimos tres años no ha sido el trabajo en sí sino la incertidumbre sobre la continuidad laboral. Los contratos temporales en el sector público colombiano generan exactamente el tipo de inseguridad que bloquea el chakra raíz: no hay suelo firme. Entiendo ahora por qué el hipercontrol compulsivo —revisar correos a las 11pm, preparar todo el doble de lo necesario— es mi respuesta automática: es un intento de crear estabilidad artificial cuando la estructural no existe. Reconocerlo no lo resuelve, pero lo hace menos inconsciente.</p>
+          </div>
+
+          <div class="diary-entry">
+            <div class="diary-date">Viernes 10 de abril — Cierre de la sesión</div>
+            <p>Semana de integración. He incorporado dos hábitos pequeños que surgieron de esta sesión: un minuto de escaneo corporal antes de cada reunión importante y tres respiraciones abdominales conscientes cuando noto que la mandíbula se aprieta. No son técnicas espectaculares. Son exactamente por eso que funcionan: no dependen de condiciones especiales, no requieren tiempo extra, se insertan en los momentos donde más se necesitan. El cuerpo dejó de ser el lugar donde llega el estrés al final del día. Está empezando a ser el termómetro que me avisa en tiempo real.</p>
+          </div>
+        </div>
+
+        <!-- ── CHAKRA WIDGET ──────────────────────────────── -->
+        <div class="widget-section">
+          <h3 class="block-title">Mapa Somático — Los 7 Centros de Energía</h3>
+          <p class="widget-intro">Haz clic en cada chakra para explorar su correlato psicológico y técnica de activación.</p>
+          <div class="chakra-widget">
+            <div class="chakra-svg-wrap">
+              <div class="chakra-svg-title">Cuerpo energético</div>
+              <svg class="chakra-body-svg" viewBox="0 0 120 300" xmlns="http://www.w3.org/2000/svg">
+                <!-- Silueta corporal -->
+                <ellipse cx="60" cy="26" rx="17" ry="20" fill="none" stroke="rgba(240,237,230,0.15)" stroke-width="1.5"/>
+                <rect x="54" y="44" width="12" height="11" rx="4" fill="none" stroke="rgba(240,237,230,0.15)" stroke-width="1.5"/>
+                <path d="M30 58 Q20 78 22 125 L98 125 Q100 78 90 58 Z" fill="none" stroke="rgba(240,237,230,0.15)" stroke-width="1.5"/>
+                <path d="M30 63 Q10 88 12 125" fill="none" stroke="rgba(240,237,230,0.15)" stroke-width="1.5"/>
+                <path d="M90 63 Q110 88 108 125" fill="none" stroke="rgba(240,237,230,0.15)" stroke-width="1.5"/>
+                <path d="M22 125 Q22 155 40 165 L80 165 Q98 155 98 125" fill="none" stroke="rgba(240,237,230,0.15)" stroke-width="1.5"/>
+                <path d="M40 165 Q36 215 38 260" fill="none" stroke="rgba(240,237,230,0.15)" stroke-width="1.5"/>
+                <path d="M80 165 Q84 215 82 260" fill="none" stroke="rgba(240,237,230,0.15)" stroke-width="1.5"/>
+                <line x1="60" y1="46" x2="60" y2="165" stroke="rgba(232,201,122,0.12)" stroke-width="1" stroke-dasharray="3 3"/>
+                <!-- 7 Chakra dots -->
+                <circle class="chakra-dot" cx="60" cy="163" r="9" fill="#c0392b" data-chakra="1"/>
+                <circle class="chakra-dot" cx="60" cy="143" r="9" fill="#e67e22" data-chakra="2"/>
+                <circle class="chakra-dot" cx="60" cy="108" r="9" fill="#f1c40f" data-chakra="3"/>
+                <circle class="chakra-dot" cx="60" cy="83" r="9" fill="#27ae60" data-chakra="4"/>
+                <circle class="chakra-dot" cx="60" cy="58" r="9" fill="#2980b9" data-chakra="5"/>
+                <circle class="chakra-dot" cx="60" cy="36" r="9" fill="#8e44ad" data-chakra="6"/>
+                <circle class="chakra-dot" cx="60" cy="10" r="9" fill="#9b59b6" data-chakra="7"/>
+              </svg>
+            </div>
+            <div class="chakra-info" id="chakra-info-panel">
+              <p class="chakra-placeholder">Selecciona un chakra en el diagrama para ver su información psicológica.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="learn-section">
+          <h3 class="block-title">Aprendizaje Consolidado</h3>
+          <p>La lección central de esta sesión fue la recuperación del cuerpo como aliado. Durante años lo traté como un vehículo de transporte de la mente: algo que llevar al trabajo, alimentar rápido en el almuerzo y dormir apenas lo suficiente para que siguiera funcionando. La perspectiva somática invierte esa jerarquía: el cuerpo no es el receptor pasivo de mis decisiones mentales; es el primer registro de mis estados emocionales, el sistema de alerta temprana más honesto que tengo. La mandíbula tensa, el cuello rígido, el estómago cerrado antes de una reunión difícil son datos, no síntomas que debo ignorar.</p>
+          <p>Lo que me llevo en forma práctica es la noción de "escaneo rápido": treinta segundos de atención corporal antes de una situación de alta exigencia emocional. No es meditación profunda. Es preguntar: ¿dónde está la tensión ahora mismo? ¿Qué me está diciendo este cuerpo que no he querido escuchar? Esa pregunta, hecha con regularidad, cambia la relación entre estrés y respuesta. No elimina el estrés —nada lo elimina— pero amplía el espacio entre el estímulo y la reacción, que es exactamente donde vive la capacidad de elegir.</p>
+        </div>
+
+      </article>
+
+
+      <!-- ════════════════════════════════════
+           REFLEXION_FINAL
+      ════════════════════════════════════ -->
+      <article class="reflexion-card" id="reflexion-final">
+        <div class="section-header">
+          <div class="session-number" style="color:rgba(232,201,122,0.35);">∞</div>
+          <div class="section-header-text">
+            <span class="session-tag">Cierre del proceso</span>
+            <h2 class="session-title">Reflexión Final</h2>
+            <p class="session-meta">Síntesis · Transformación · Lo que sigue</p>
+          </div>
+        </div>
+
+        <!-- REFLEXION_FINAL -->
+        <div class="epigraph">
+          <blockquote>"Quien tiene un porqué para vivir puede soportar casi cualquier cómo."</blockquote>
+          <cite>— Viktor Frankl, reinterpretado desde doce semanas de práctica</cite>
+        </div>
+
+        <h3 class="block-title">El Camino Recorrido</h3>
+        <div class="tl-scroll">
+          <div class="tl-wrap">
+            <div class="tl-node">
+              <div class="tl-circle">01</div>
+              <div class="tl-num">Sesión 1</div>
+              <div class="tl-session-name">Estrés &amp; PNI</div>
+              <div class="tl-phrase">"El estrés es información, no enemigo"</div>
+            </div>
+            <div class="tl-node">
+              <div class="tl-circle">02</div>
+              <div class="tl-num">Sesión 2</div>
+              <div class="tl-session-name">Las Emociones</div>
+              <div class="tl-phrase">"Nombrar es la mitad de regular"</div>
+            </div>
+            <div class="tl-node">
+              <div class="tl-circle">03</div>
+              <div class="tl-num">Sesión 3</div>
+              <div class="tl-session-name">Ira &amp; Asertividad</div>
+              <div class="tl-phrase">"La ira avisa; la asertividad actúa"</div>
+            </div>
+            <div class="tl-node">
+              <div class="tl-circle">04</div>
+              <div class="tl-num">Sesión 4</div>
+              <div class="tl-session-name">Visualización</div>
+              <div class="tl-phrase">"El cuerpo no distingue lo imaginado"</div>
+            </div>
+            <div class="tl-node">
+              <div class="tl-circle">05</div>
+              <div class="tl-num">Sesión 5</div>
+              <div class="tl-session-name">Escritura Terapéutica</div>
+              <div class="tl-phrase">"Escribir ordena lo que la mente enreda"</div>
+            </div>
+            <div class="tl-node">
+              <div class="tl-circle">06</div>
+              <div class="tl-num">Sesión 6</div>
+              <div class="tl-session-name">Tiempo &amp; Prioridades</div>
+              <div class="tl-phrase">"Urgente no siempre es importante"</div>
+            </div>
+            <div class="tl-node">
+              <div class="tl-circle">07</div>
+              <div class="tl-num">Sesión 7</div>
+              <div class="tl-session-name">Cuerpo Energético</div>
+              <div class="tl-phrase">"El cuerpo nunca miente"</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="theory-section">
+          <h3 class="block-title">Lo Que Este Semestre Me Enseñó</h3>
+          <p>Empecé este curso con una hipótesis tácita: que el estrés era una condición inevitable de mi rol, algo que administrar con estoicismo y eficiencia, no algo que transformar. Doce semanas después esa hipótesis está rota. No es que el estrés haya desaparecido —el ministerio sigue siendo lo que es, los plazos siguen siendo los que son, la incertidumbre contractual sigue presente—. Lo que cambió fue la relación con el estrés. Dejó de ser un estado que me sucede sin previo aviso y empezó a ser un fenómeno que puedo observar, nombrar y manejar con herramientas concretas. Esa diferencia, pequeña en palabras, es enorme en la experiencia cotidiana.</p>
+          <p>El cambio más profundo fue inesperado: la recuperación de la curiosidad sobre mi propio mundo interior. Antes de este semestre, la introspección me generaba incomodidad. Prefería el movimiento externo —tarea tras tarea, reunión tras reunión— a cualquier pausa que me pusiera frente a lo que sentía. El diario de escritura libre, la rueda emocional, el mapa somático de los chakras: todas estas herramientas tienen en común que obligan a pausar y observar hacia adentro. Aprendí que eso no es debilidad ni pérdida de tiempo. Es el tipo de mantenimiento sin el cual los sistemas —humanos o mecánicos— terminan fallando.</p>
+          <p>La ira fue el tema que más trabajo me costó y el que más frutos dejó. Llegué con la convicción de que expresarla era profesionalmente peligroso y personalmente inapropiado. El problema era que la ira reprimida no desaparece: migra, se convierte en irritabilidad crónica, en tensión muscular, en respuestas desproporcionadas cuando el límite finalmente cede. La asertividad que exploré en la sesión tres me dio un vocabulario diferente: no es que la ira esté mal, es que hay formas de expresarla que producen conexión y cambio versus formas que producen daño y cierre. Esa distinción todavía la estoy practicando. Pero ya no la ignoro.</p>
+          <p>La herramienta que más impacto inmediato tuvo en mi vida diaria fue, curiosamente, la más sencilla: la respiración 4-7-8. Sin aplicación, sin dispositivo, sin condiciones especiales. Disponible en cualquier momento. La he usado antes de llamadas difíciles, durante reuniones que se tensaban, en el metro cuando el día había sido excesivo. Saber por qué algo funciona —activación del nervio vago, reducción del tono simpático— aumenta la probabilidad de que lo uses cuando más lo necesitas.</p>
+          <p>Lo que sigue después de este semestre no es un estado de llegada sino una práctica en curso. Compromisos concretos: mantener el time blocking con revisión semanal de la Matriz Eisenhower, continuar el diario de escritura libre al menos dos veces por semana, hacer el escaneo corporal antes de situaciones de alta exigencia, y revisar periódicamente la rueda emocional para no perder el vocabulario afectivo que costó tanto construir. Ninguno de estos compromisos es heroico. Son sostenibles precisamente porque son modestos. Y la sostenibilidad, aprendí, importa más que la intensidad.</p>
+        </div>
+
+        <!-- ── COUNTERS ──────────────────────────────────── -->
+        <div class="final-counters" id="final-counters">
+          <div class="counter-item">
+            <span class="counter-number" id="cnt-dias">0</span>
+            <span class="counter-label">Días de práctica</span>
+          </div>
+          <div class="counter-item">
+            <span class="counter-number" id="cnt-entradas">0</span>
+            <span class="counter-label">Entradas de diario</span>
+          </div>
+          <div class="counter-item">
+            <span class="counter-number" id="cnt-tecnicas">0</span>
+            <span class="counter-label">Técnicas integradas</span>
+          </div>
+        </div>
+
+        <!-- ── FINAL QUOTE ─────────────────────────────── -->
+        <div class="final-quote">
+          <blockquote>"No llegué a este semestre buscando cambiarme a mí mismo. Llegué buscando mejores herramientas para aguantar. Me fui con algo distinto: la comprensión de que aguantar sin entender es resistencia, pero entender sin actuar es ilusión. Lo que queda en el medio —la práctica consciente, imperfecta y constante— es lo único que realmente transforma."</blockquote>
+          <cite>— J.A.G., Bogotá, mayo de 2026</cite>
+        </div>
+
+      </article>
+
+    </div><!-- /content -->
+
+    <!-- ── BACK TO TOP ──────────────────────────────────────────── -->
+    <button class="back-top" id="back-top" title="Volver al inicio">↑</button>
+
+    <!-- ── FOOTER ─────────────────────────────────────────────── -->
+    <footer>
+      <div class="footer-left">
+        <div class="footer-dot"></div>
+        <span class="footer-text">Bitácora actualizada semana a semana</span>
+      </div>
+      <div class="footer-right">Bogotá, Colombia &mdash; 2026</div>
+    </footer>
+
+  </div><!-- /main -->
+
+  <!-- ═══════════════════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════════════════ -->
+  <script>
+    /* ── Reloj ─────────────────────────────────────────────── */
+    const clockEl = document.getElementById('clock-display');
+    const dateEl  = document.getElementById('clock-date');
+
+    const days   = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+    const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+
+    function updateClock() {
+      const now = new Date();
+      const h  = String(now.getHours()).padStart(2, '0');
+      const m  = String(now.getMinutes()).padStart(2, '0');
+      const s  = String(now.getSeconds()).padStart(2, '0');
+      clockEl.textContent = `${h}:${m}:${s}`;
+
+      const day  = days[now.getDay()];
+      const date = String(now.getDate()).padStart(2,'0');
+      const mon  = months[now.getMonth()];
+      const yr   = now.getFullYear();
+      dateEl.textContent = `${day} ${date} ${mon} ${yr}`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    /* ── Mobile sidebar toggle ─────────────────────────────── */
+    const toggle  = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    toggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+        sidebar.classList.remove('open');
+      }
+    });
+
+    /* ── Active nav link on scroll ─────────────────────────── */
+    const sections = document.querySelectorAll('[id^="sesion-"], [id="reflexion-final"]');
+    const navLinks  = document.querySelectorAll('.nav-list a');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.remove('active'));
+          const active = document.querySelector(`.nav-list a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.35 });
+
+    sections.forEach(sec => observer.observe(sec));
+
+    /* ── Breathing Widget ─────────────────────────────────────── */
+    (function initBreathWidget() {
+      const circleEl = document.getElementById('breath-circle');
+      const phaseEl  = document.getElementById('breath-phase');
+      const instrEl  = document.getElementById('breath-instruction');
+      const countEl  = document.getElementById('breath-count');
+      const progEl   = document.getElementById('breath-progress');
+      const startBtn = document.getElementById('breath-start');
+      const resetBtn = document.getElementById('breath-reset');
+      if (!circleEl) return;
+
+      const phases = [
+        { name: 'Inhala', instr: 'Respira suave por la nariz',  dur: 4, scale: 1.38, tr: '4s ease-in'  },
+        { name: 'Sostén', instr: 'Mantén el aire con calma',     dur: 7, scale: 1.38, tr: 'none'        },
+        { name: 'Exhala', instr: 'Suelta lento por la boca',     dur: 8, scale: 1,    tr: '8s ease-out' },
+      ];
+
+      let idx = 0, elapsed = 0, running = false, ticker = null;
+
+      function applyPhase(p) {
+        phaseEl.textContent = p.name;
+        instrEl.textContent = p.instr;
+        countEl.textContent = p.dur;
+        progEl.style.transition = 'none';
+        progEl.style.width = '0%';
+        circleEl.style.transition = p.tr === 'none' ? 'none' : 'transform ' + p.tr;
+        circleEl.style.transform  = 'scale(' + p.scale + ')';
+      }
+
+      function tick() {
+        elapsed++;
+        const p   = phases[idx];
+        const rem = Math.max(p.dur - elapsed, 0);
+        countEl.textContent = rem;
+        progEl.style.transition = 'width 0.9s linear';
+        progEl.style.width = Math.min((elapsed / p.dur) * 100, 100) + '%';
+        if (elapsed >= p.dur) {
+          elapsed = 0;
+          idx = (idx + 1) % phases.length;
+          applyPhase(phases[idx]);
+        }
+      }
+
+      startBtn.addEventListener('click', function() {
+        if (running) {
+          clearInterval(ticker);
+          running = false;
+          startBtn.textContent = 'Continuar';
+          circleEl.style.transition = 'transform 0.5s ease';
+          circleEl.style.transform  = 'scale(1)';
+        } else {
+          running = true;
+          startBtn.textContent = 'Pausar';
+          applyPhase(phases[idx]);
+          ticker = setInterval(tick, 1000);
+        }
+      });
+
+      resetBtn.addEventListener('click', function() {
+        clearInterval(ticker);
+        running = false; idx = 0; elapsed = 0;
+        startBtn.textContent = 'Iniciar';
+        phaseEl.textContent  = 'Listo para comenzar';
+        instrEl.textContent  = 'Inhala 4 · Sostén 7 · Exhala 8';
+        countEl.textContent  = '—';
+        progEl.style.transition = 'none';
+        progEl.style.width = '0%';
+        circleEl.style.transition = 'transform 0.5s ease';
+        circleEl.style.transform  = 'scale(1)';
+      });
+    })();
+
+    /* ── Emotion Wheel ────────────────────────────────────────── */
+    (function initEmotionWheel() {
+      var data = {
+        ira:      { color: '#e87a7a', desc: 'Respuesta ante la percepción de injusticia o bloqueo de metas. Alta energía movilizadora; su función evolutiva es restablecer límites cuando se gestiona con conciencia.', ex: 'Mi compañero presentó mi informe como suyo. Sentí ira antes de reaccionar. Nombrarla evitó que estallara en público.' },
+        alegria:  { color: '#e8c97a', desc: 'Estado afectivo positivo vinculado al logro, la conexión y el bienestar. Evolutivamente, señalaba que el entorno era seguro y los recursos, abundantes.', ex: 'El director me felicitó por el proyecto. Alegría pura, limpia, sin culpa por sentirla.' },
+        sorpresa: { color: '#e8a06a', desc: 'Emoción breve y neutral que orienta la atención hacia un estímulo inesperado. Puede tornarse positiva o negativa según el contexto que le sigue.', ex: 'La felicitación del director me dejó mudo dos segundos. Sorpresa pura antes de que llegara la alegría.' },
+        asco:     { color: '#7ab88a', desc: 'Emoción de rechazo ante estímulos percibidos como contaminantes —físicos o morales—. Tiene función protectora y de cohesión social y ética.', ex: 'En la reunión con discursos vacíos: algo en mí se retrajo. Asco moral. No lo había llamado así antes.' },
+        tristeza: { color: '#7a9cd4', desc: 'Señal interna de pérdida o desconexión. Invita a la introspección y, cuando se acepta sin resistencia, facilita la elaboración emocional.', ex: 'El domingo antes de la semana brutal. No era ansiedad, era tristeza. La nombré y bajó un poco.' },
+        miedo:    { color: '#9ab0cc', desc: 'Respuesta de alerta ante una amenaza percibida. Activa el eje HPA y prepara el cuerpo para huir, luchar o paralizarse. La amenaza puede ser real o imaginada.', ex: 'Antes de la exposición con el profesor Rondón: tensión en el pecho, mente en blanco. Eso era miedo.' },
+      };
+
+      var nameEl  = document.getElementById('emo-name');
+      var descEl  = document.getElementById('emo-desc');
+      var exEl    = document.getElementById('emo-example');
+      var panel   = document.getElementById('emotion-info');
+      if (!nameEl) return;
+
+      var names = { ira:'Ira', alegria:'Alegría', sorpresa:'Sorpresa', asco:'Asco', tristeza:'Tristeza', miedo:'Miedo' };
+
+      document.querySelectorAll('.emotion-segment').forEach(function(seg) {
+        var id  = seg.dataset.emotion;
+        var emo = data[id];
+        if (!emo) return;
+        seg.addEventListener('mouseenter', function() {
+          document.querySelectorAll('.emotion-segment').forEach(function(s) { s.classList.remove('active'); });
+          seg.classList.add('active');
+          nameEl.textContent = names[id] || id;
+          nameEl.style.color = emo.color;
+          descEl.textContent = emo.desc;
+          exEl.textContent   = emo.ex;
+          exEl.style.display = 'block';
+          panel.classList.add('has-data');
+        });
+      });
+    })();
+
+    /* ── Emotion Tree (Session 3) ─────────────────────────────── */
+    (function initEmoTree() {
+      document.querySelectorAll('.emo-branch').forEach(function(branch) {
+        var btn = branch.querySelector('.emo-primary');
+        if (!btn) return;
+        btn.addEventListener('click', function() {
+          var wasOpen = branch.classList.contains('open');
+          document.querySelectorAll('.emo-branch').forEach(function(b) {
+            b.classList.remove('open');
+          });
+          if (!wasOpen) branch.classList.add('open');
+        });
+      });
+    })();
+
+    /* ── Visualization Cycler (Session 4) ────────────────────── */
+    (function initVizCycler() {
+      var scenes  = Array.from(document.querySelectorAll('.viz-scene'));
+      var dots    = Array.from(document.querySelectorAll('.viz-dot'));
+      var prevBtn = document.getElementById('viz-prev');
+      var nextBtn = document.getElementById('viz-next');
+      if (!scenes.length) return;
+
+      var current = 0;
+
+      function goTo(idx) {
+        scenes[current].classList.remove('active');
+        if (dots[current]) dots[current].classList.remove('active');
+        current = (idx + scenes.length) % scenes.length;
+        scenes[current].classList.add('active');
+        if (dots[current]) dots[current].classList.add('active');
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', function() { goTo(current - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function() { goTo(current + 1); });
+      dots.forEach(function(dot, i) {
+        dot.addEventListener('click', function() { goTo(i); });
+      });
+    })();
+
+    /* ── Journal Widget (Session 5) ──────────────────────────── */
+    (function initJournal() {
+      var textarea = document.getElementById('journal-text');
+      var wordEl   = document.getElementById('journal-wc');
+      var saveBtn  = document.getElementById('journal-save');
+      var listEl   = document.getElementById('journal-list');
+      var tsEl     = document.getElementById('journal-ts');
+      var flash    = document.getElementById('journal-flash');
+      if (!textarea) return;
+
+      var KEY = 'bitacora_s5_journal';
+
+      function wc(str) {
+        return str.trim() ? str.trim().split(/\s+/).length : 0;
+      }
+
+      function fmt(ts) {
+        var d = new Date(ts);
+        var D = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+        var M = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+        return D[d.getDay()] + ' ' + d.getDate() + ' ' + M[d.getMonth()] +
+               ' &middot; ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+
+      function pad(n) { return String(n).padStart(2,'0'); }
+
+      function load() {
+        try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+        catch(e) { return []; }
+      }
+
+      function save(arr) {
+        try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch(e) {}
+      }
+
+      function render() {
+        var entries = load();
+        listEl.innerHTML = '';
+        if (!entries.length) {
+          listEl.innerHTML = '<p class="journal-empty">Aún no hay entradas. Escribe algo y guarda.</p>';
+          return;
+        }
+        entries.slice().reverse().forEach(function(e) {
+          var item = document.createElement('div');
+          item.className = 'journal-item';
+          var words = wc(e.text);
+          var prev  = e.text.length > 90 ? e.text.slice(0,90) + '…' : e.text;
+          item.innerHTML =
+            '<div class="journal-item-meta">' +
+              '<span class="journal-item-date">' + fmt(e.ts) + '</span>' +
+              '<span class="journal-item-wc">' + words + ' pal.</span>' +
+              '<button class="journal-item-del" data-ts="' + e.ts + '" title="Eliminar">&#10005;</button>' +
+            '</div>' +
+            '<div class="journal-item-preview">' +
+              prev.replace(/&/g,'&amp;').replace(/</g,'&lt;') +
+            '</div>';
+          listEl.appendChild(item);
+        });
+        listEl.querySelectorAll('.journal-item-del').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var ts = parseInt(btn.dataset.ts);
+            save(load().filter(function(e) { return e.ts !== ts; }));
+            render();
+          });
+        });
+      }
+
+      function updateTs() {
+        if (tsEl) {
+          var now = new Date();
+          tsEl.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes());
+        }
+      }
+
+      textarea.addEventListener('input', function() {
+        var n = wc(textarea.value);
+        wordEl.textContent = n + ' palabra' + (n !== 1 ? 's' : '');
+      });
+
+      saveBtn.addEventListener('click', function() {
+        var text = textarea.value.trim();
+        if (!text) return;
+        var arr = load();
+        arr.push({ ts: Date.now(), text: text });
+        save(arr);
+        textarea.value = '';
+        wordEl.textContent = '0 palabras';
+        render();
+        flash.classList.add('show');
+        setTimeout(function() { flash.classList.remove('show'); }, 2200);
+      });
+
+      updateTs();
+      setInterval(updateTs, 30000);
+      render();
+    })();
+
+    /* ── Eisenhower Matrix (Session 6) ───────────────────────── */
+    (function initEisenhower() {
+      if (!document.getElementById('q1-items')) return;
+
+      var KEY = 'bitacora_s6_eis';
+      var LABELS = { '1':'I: Hacer ahora','2':'II: Planificar','3':'III: Delegar','4':'IV: Eliminar' };
+
+      var DEFAULTS = {
+        '1':[
+          { id:1001, text:'Entrega informe al Ministerio (hoy)', done:false },
+          { id:1002, text:'Parcial de Estadística — mañana',     done:false }
+        ],
+        '2':[
+          { id:2001, text:'Estudiar para el final (3 semanas)',  done:false },
+          { id:2002, text:'Hacer ejercicio (hábito semanal)',    done:false },
+          { id:2003, text:'Leer teoría del curso de estrés',     done:false }
+        ],
+        '3':[
+          { id:3001, text:'Responder grupos de WhatsApp del trabajo', done:false },
+          { id:3002, text:'Reunión sin agenda clara del martes',      done:false }
+        ],
+        '4':[
+          { id:4001, text:'Scroll de TikTok sin propósito',         done:false },
+          { id:4002, text:'Revisar redes sociales por aburrimiento', done:false }
+        ]
+      };
+
+      function load() {
+        try { return JSON.parse(localStorage.getItem(KEY)) || deepCopy(DEFAULTS); }
+        catch(e) { return deepCopy(DEFAULTS); }
+      }
+      function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e) {} }
+      function deepCopy(o) { return JSON.parse(JSON.stringify(o)); }
+      function uid() { return Date.now() + Math.floor(Math.random()*9999); }
+
+      function renderQ(q, data) {
+        var listEl  = document.getElementById('q' + q + '-items');
+        var countEl = document.getElementById('q' + q + '-count');
+        if (!listEl) return;
+        var items = data[q] || [];
+        var active = items.filter(function(it){ return !it.done; }).length;
+        if (countEl) countEl.textContent = active;
+        listEl.innerHTML = '';
+
+        items.forEach(function(item) {
+          var div = document.createElement('div');
+          div.className = 'q-item' + (item.done ? ' done' : '');
+
+          var moveOpts = ['1','2','3','4'].filter(function(k){ return k !== q; })
+            .map(function(k){ return '<option value="'+k+'">'+LABELS[k]+'</option>'; }).join('');
+
+          div.innerHTML =
+            '<button class="q-done" title="Marcar">'+(item.done?'&#10003;':'')+'</button>'+
+            '<span class="q-itxt">'+item.text.replace(/</g,'&lt;')+'</span>'+
+            '<select class="q-move"><option value="">Mover&rarr;</option>'+moveOpts+'</select>'+
+            '<button class="q-del" title="Eliminar">&#10005;</button>';
+
+          div.querySelector('.q-done').addEventListener('click', function() {
+            var d = load(), arr = d[q] || [];
+            for (var i=0; i<arr.length; i++) {
+              if (arr[i].id === item.id) { arr[i].done = !arr[i].done; break; }
+            }
+            save(d); renderAll(d);
+          });
+
+          div.querySelector('.q-move').addEventListener('change', function() {
+            var target = this.value; if (!target) return;
+            var d = load(), from = d[q] || [], moved;
+            for (var i=0; i<from.length; i++) {
+              if (from[i].id === item.id) { moved = from.splice(i,1)[0]; break; }
+            }
+            if (!moved) return;
+            moved.done = false;
+            if (!d[target]) d[target] = [];
+            d[target].push(moved);
+            save(d); renderAll(d);
+          });
+
+          div.querySelector('.q-del').addEventListener('click', function() {
+            var d = load();
+            d[q] = (d[q]||[]).filter(function(it){ return it.id !== item.id; });
+            save(d); renderAll(d);
+          });
+
+          listEl.appendChild(div);
+        });
+      }
+
+      function renderAll(d) {
+        ['1','2','3','4'].forEach(function(q){ renderQ(q, d); });
+      }
+
+      ['1','2','3','4'].forEach(function(q) {
+        var inp = document.getElementById('q'+q+'-input');
+        var btn = document.getElementById('q'+q+'-add');
+        if (!inp || !btn) return;
+        function add() {
+          var text = inp.value.trim(); if (!text) return;
+          var d = load();
+          if (!d[q]) d[q] = [];
+          d[q].push({ id: uid(), text: text, done: false });
+          save(d); inp.value = ''; renderAll(d);
+        }
+        btn.addEventListener('click', add);
+        inp.addEventListener('keydown', function(e){ if (e.key==='Enter') add(); });
+      });
+
+      renderAll(load());
+    })();
+
+    /* ── Chakra Widget ──────────────────────────────────────────── */
+    (function initChakraWidget() {
+      var panel = document.getElementById('chakra-info-panel');
+      if (!panel) return;
+
+      var data = {
+        '1': {
+          name: 'Muladhara — Chakra Raíz',
+          color: '#c0392b',
+          location: 'Base de la columna / cóccix',
+          func: 'Seguridad, supervivencia, estabilidad material y pertenencia',
+          bloqueo: 'Ansiedad crónica, hipercontrol, inseguridad laboral, miedo al abandono',
+          tecnica: 'Respiración abdominal profunda, contacto con el suelo (caminar descalzo), rutinas estables'
+        },
+        '2': {
+          name: 'Svadhisthana — Chakra Sacro',
+          color: '#e67e22',
+          location: 'Abdomen bajo / zona sacra',
+          func: 'Creatividad, placer, sexualidad, fluidez emocional y relaciones interpersonales',
+          bloqueo: 'Rigidez emocional, bloqueo creativo, dificultad para disfrutar, culpa',
+          tecnica: 'Movimiento fluido (baile, natación), escritura creativa sin censura, contacto social nutritivo'
+        },
+        '3': {
+          name: 'Manipura — Plexo Solar',
+          color: '#e6b800',
+          location: 'Zona del estómago / diafragma',
+          func: 'Poder personal, autoestima, voluntad, autonomía y sentido de eficacia',
+          bloqueo: 'Estrés por falta de control, perfeccionismo, ansiedad de rendimiento, dificultad de límites',
+          tecnica: 'Respiración de fuego suave (kapalabhati), ejercicio cardiovascular, afirmaciones de competencia'
+        },
+        '4': {
+          name: 'Anahata — Chakra del Corazón',
+          color: '#27ae60',
+          location: 'Centro del pecho / área cardíaca',
+          func: 'Amor, compasión, empatía, perdón y conexión emocional',
+          bloqueo: 'Duelo no procesado, resentimiento, cierre emocional defensivo, soledad',
+          tecnica: 'Meditación de bondad amorosa (metta), apertura de pecho en yoga, escritura de gratitud'
+        },
+        '5': {
+          name: 'Vishuddha — Chakra de Garganta',
+          color: '#2980b9',
+          location: 'Garganta / cuello / mandíbula',
+          func: 'Comunicación auténtica, expresión de verdad personal y escucha activa',
+          bloqueo: 'Ira reprimida, dificultad para decir no, tensión en mandíbula, voz sin proyección',
+          tecnica: 'Expresión vocal (cantar, recitar), asertividad practicada, humming (zumbido nasal)'
+        },
+        '6': {
+          name: 'Ajna — Tercer Ojo',
+          color: '#8e44ad',
+          location: 'Centro de la frente / entre las cejas',
+          func: 'Intuición, claridad mental, discernimiento y perspectiva de largo plazo',
+          bloqueo: 'Confusión de prioridades, pensamiento catastrófico, dificultad de concentración',
+          tecnica: 'Meditación de visualización, journaling de claridad, reducción de estimulación digital'
+        },
+        '7': {
+          name: 'Sahasrara — Corona',
+          color: '#9b59b6',
+          location: 'Parte superior de la cabeza',
+          func: 'Sentido de propósito, conexión con algo mayor, perspectiva existencial y significado',
+          bloqueo: 'Vacío existencial, cinismo, desconexión del sentido en el trabajo diario',
+          tecnica: 'Meditación silenciosa, práctica espiritual personal, reflexión sobre valores y propósito'
+        }
+      };
+
+      var activeDot = null;
+
+      document.querySelectorAll('.chakra-dot').forEach(function(dot) {
+        dot.addEventListener('click', function() {
+          var key = this.getAttribute('data-chakra');
+          var info = data[key];
+          if (!info) return;
+
+          if (activeDot) activeDot.classList.remove('active');
+          activeDot = this;
+          this.classList.add('active');
+
+          panel.innerHTML =
+            '<div class="chakra-info-name">' + info.name + '</div>' +
+            '<span class="chakra-info-badge" style="background:' + info.color + '">' + info.color + '</span>' +
+            '<div class="chakra-info-row"><div class="chakra-info-label">Ubicación</div><div class="chakra-info-val">' + info.location + '</div></div>' +
+            '<div class="chakra-info-row"><div class="chakra-info-label">Función psicológica</div><div class="chakra-info-val">' + info.func + '</div></div>' +
+            '<div class="chakra-info-row"><div class="chakra-info-label">Bloqueo típico</div><div class="chakra-info-val">' + info.bloqueo + '</div></div>' +
+            '<div class="chakra-info-row"><div class="chakra-info-label">Técnica de activación</div><div class="chakra-info-val">' + info.tecnica + '</div></div>';
+        });
+      });
+    })();
+
+    /* ── Animated Counters ──────────────────────────────────────── */
+    (function initCounters() {
+      var el = document.getElementById('final-counters');
+      if (!el) return;
+
+      var counters = [
+        { id: 'cnt-dias',     target: 84 },
+        { id: 'cnt-entradas', target: 38 },
+        { id: 'cnt-tecnicas', target: 7  }
+      ];
+
+      var started = false;
+
+      function animateCounter(span, target) {
+        var duration = 1800;
+        var startTs = null;
+        function step(ts) {
+          if (!startTs) startTs = ts;
+          var progress = Math.min((ts - startTs) / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          span.textContent = Math.round(eased * target);
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !started) {
+            started = true;
+            counters.forEach(function(c) {
+              var span = document.getElementById(c.id);
+              if (span) animateCounter(span, c.target);
+            });
+          }
+        });
+      }, { threshold: 0.4 });
+
+      obs.observe(el);
+    })();
+
+    /* ── Back-to-top button ─────────────────────────────────────── */
+    (function initBackTop() {
+      var btn = document.getElementById('back-top');
+      if (!btn) return;
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 400) btn.classList.add('visible');
+        else btn.classList.remove('visible');
+      });
+      btn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+
+    /* ── Smooth scroll for sidebar nav ──────────────────────────── */
+    document.querySelectorAll('.nav-list a[href^="#"]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        var target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('sidebar').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
